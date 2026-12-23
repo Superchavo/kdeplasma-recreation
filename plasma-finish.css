@@ -1,0 +1,98 @@
+@font-face{font-family:PerfectDOS;src:url("assets/fonts/Perfect-DOS-VGA-437.ttf") format("truetype");font-display:swap;font-weight:400}
+:root{font-family:"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;--plasma-ease:cubic-bezier(.22,1,.36,1);--plasma-motion:180ms}
+html,body,button,input,select,textarea{font-family:"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body{font-size:13.3px}
+code,pre,.terminal,.monospace{font-family:Hack,Consolas,monospace}
+.window-titlebar,.about-titlebar,.panel,.launcher,.shell-popover,.desktop-context,.plasma-extra-menu,.clock{font-family:"Noto Sans",sans-serif}
+.desktop-icon{color:#fcfcfc!important;text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 4px rgba(0,0,0,.75)!important;border:1px solid transparent!important;border-radius:4px!important;transition:background-color 120ms var(--plasma-ease),border-color 120ms var(--plasma-ease)}
+.desktop-icon img{width:48px!important;height:48px!important}
+.desktop-icon span{color:#fcfcfc!important;font-family:"Noto Sans",sans-serif!important;font-size:13.3px!important;font-weight:400!important;line-height:1.25!important}
+.desktop-icon:hover,.desktop-icon.selected,.desktop-icon:focus-visible{background:rgba(61,174,233,.25)!important;border:1px solid #3daee9!important;border-radius:4px!important;outline:none!important}
+.panel{left:6px!important;right:6px!important;bottom:6px!important;height:44px!important;box-sizing:border-box;background:rgba(27,30,32,.82)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:6px!important;box-shadow:0 8px 24px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)!important;backdrop-filter:blur(20px) saturate(140%)!important;-webkit-backdrop-filter:blur(20px) saturate(140%)!important;transition:transform 180ms var(--plasma-ease),opacity 180ms var(--plasma-ease)}
+.panel-button,.tray-button,.clock{transition:background-color 120ms var(--plasma-ease),border-color 120ms var(--plasma-ease),color 120ms var(--plasma-ease)}
+.panel-button:hover,.tray-button:hover,.clock:hover,.task-entry:hover{background:rgba(255,255,255,.08)!important;border-radius:4px}
+.panel-button.pinned,.task-entry{position:relative;overflow:visible}
+.panel-button.pinned::after,.task-entry::after{content:"";position:absolute;left:25%;right:25%;bottom:1px;height:3px;border-radius:3px;background:#3daee9;transform:scaleX(0);transform-origin:center;transition:transform 150ms var(--plasma-ease);pointer-events:none}
+.panel-button.pinned[data-running="true"]::after,.task-entry.task-active::after,.task-entry.task-minimized::after{transform:scaleX(1)}
+.task-entry{border-top:0!important;border-radius:4px!important;transition:background-color 120ms var(--plasma-ease),opacity 150ms var(--plasma-ease)}
+.task-entry.task-active{background:rgba(255,255,255,.08)!important}
+.system-tray{gap:10px!important}
+.system-tray .tray-button{width:26px;height:32px;border-radius:4px}
+.system-tray .tray-button img,.system-tray .tray-button svg{width:16px;height:16px;opacity:.9}
+.system-tray .tray-button img{filter:brightness(0) invert(1)}
+.system-tray .tray-button.overflow{width:26px;color:rgba(252,252,252,.9)}
+.clock{height:40px;min-width:84px;padding:2px 6px;border-radius:4px;line-height:1.15}
+.clock span:first-child{color:#fcfcfc;font-size:17.3px!important;font-weight:500!important;line-height:1.15!important}
+.clock span:last-child{color:rgba(252,252,252,.85)!important;font-size:11.3px!important;font-weight:400!important;line-height:1.15!important}
+.show-desktop{flex:0 0 4px!important;width:4px!important;height:30px!important;margin-left:2px!important;padding:0!important;border:0!important;border-left:1px solid rgba(255,255,255,.3)!important;border-radius:0!important;background:transparent!important}
+.show-desktop img{display:none!important}
+.app-window{border-color:#475057!important;animation:plasma-window-open 180ms var(--plasma-ease) backwards}
+.app-window.active-window{border-color:#475057!important;box-shadow:0 18px 52px rgb(0 0 0 / 55%)}
+.app-window:not(.active-window){box-shadow:0 8px 24px rgb(0 0 0 / 35%)}
+@keyframes plasma-window-open{from{opacity:0;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.window-control{width:24px!important;height:24px!important;border-radius:50%!important;background:rgba(255,255,255,.06)!important;transition:background-color 120ms var(--plasma-ease),color 120ms var(--plasma-ease),transform 120ms var(--plasma-ease)!important}
+.window-control:hover{background:rgba(255,255,255,.16)!important;transform:scale(1.05)}
+.window-control.close-control:hover{color:#fff!important;background:#da4453!important}
+.launcher,.shell-popover:not([hidden]),.desktop-context:not([hidden]),.plasma-extra-menu:not([hidden]){animation:plasma-popup-in 160ms var(--plasma-ease) both}
+@keyframes plasma-popup-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.shell-popover{background:rgba(27,30,32,.97)!important;border:1px solid #3daee9!important}
+.shell-popover>header{background:#232629!important}
+.desktop-context,.plasma-extra-menu{background:#1b1e20!important;border:1px solid #3daee9!important;color:#fcfcfc!important}
+.boot-panel-hidden{pointer-events:none}
+/* Taskband styling adapted from the supplied Plasma theme values. */
+:root{
+  --system-accent-light1:color-mix(in srgb,var(--plasma-accent,#3daee9) 70%,white);
+  --system-accent-light2:color-mix(in srgb,var(--plasma-accent,#3daee9) 48%,white);
+  --taskbandInactiveNormal:rgba(128,128,128,.25);
+  --taskbandPointerOver:color-mix(in srgb,var(--system-accent-light1) 40%,transparent);
+  --taskbandActive:color-mix(in srgb,var(--system-accent-light1) 50%,transparent);
+  --indicatorActive:color-mix(in srgb,var(--system-accent-light2) 70%,transparent);
+  --indicatorInactive:rgba(128,128,128,.7);
+  --indicatorPointerOver:color-mix(in srgb,var(--system-accent-light2) 80%,transparent);
+  --taskbandAttention:rgba(206,100,12,.5);
+  --indicatorAttention:rgba(206,100,12,.9);
+  --selectionBorder:linear-gradient(90deg,transparent 0 20%,var(--system-accent-light2) 20% 80%,transparent 80% 100%);
+  --selectionBorderExtended:var(--system-accent-light2);
+}
+.panel{background:rgba(42,46,50,.8)!important;backdrop-filter:blur(30px) saturate(140%)!important;-webkit-backdrop-filter:blur(30px) saturate(140%)!important}
+.launcher,.shell-popover:not([hidden]),.desktop-context:not([hidden]){background:rgba(42,46,50,.8)!important;backdrop-filter:blur(30px) saturate(140%)!important;-webkit-backdrop-filter:blur(30px) saturate(140%)!important}
+.task-manager{gap:0!important}
+.task-entry{height:36px!important;min-width:38px!important;margin:0!important;padding:0 9px!important;border:0!important;border-left:1px solid transparent!important;border-right:1px solid transparent!important;border-radius:0!important;background:var(--taskbandInactiveNormal)!important;transition:background-color 120ms var(--plasma-ease),opacity 150ms var(--plasma-ease)!important}
+.task-entry:hover,.task-entry:focus-visible{background:var(--taskbandPointerOver)!important;outline:0}
+.task-entry.task-active{background:var(--taskbandActive)!important;border-top:0!important}
+.task-entry.task-minimized{opacity:1!important}
+.panel-button.pinned::after,.task-entry::after{content:"";position:absolute;left:3px;right:3px;top:0;bottom:auto;width:auto;height:3px;border-radius:0;background:var(--indicatorInactive);transform:none;transition:background-color 120ms var(--plasma-ease);pointer-events:none}
+.panel-button.pinned:not([data-running="true"])::after{display:none}
+.panel-button.pinned.task-active::after,.task-entry.task-active::after{background:var(--indicatorActive)}
+.panel-button.pinned.task-active{background:var(--taskbandActive)!important;border-radius:0!important}
+.task-entry[hidden]{display:none!important}
+.task-entry:hover::after,.task-entry:focus-visible::after,.panel-button.pinned:hover::after{background:var(--indicatorPointerOver)}
+.task-entry.task-attention,.task-entry[data-attention="true"]{background:var(--taskbandAttention)!important}
+.task-entry.task-attention::after,.task-entry[data-attention="true"]::after{background:var(--indicatorAttention)!important}
+.task-entry.task-attention:hover,.task-entry[data-attention="true"]:hover{background:var(--taskbandPointerOver)!important}
+.task-entry.task-attention:hover::after,.task-entry[data-attention="true"]:hover::after{background:var(--indicatorPointerOver)!important}
+.task-entry[data-multi-window="true"]::before{content:"";position:absolute;right:5px;bottom:4px;z-index:1;width:11px;height:11px;background:url("assets/windows-taskbar/plus.png") center/contain no-repeat;pointer-events:none}
+.launcher-button{position:relative!important}
+.launcher-button[aria-expanded="true"]{background:var(--taskbandActive)!important;box-shadow:none!important}
+.launcher-button[aria-expanded="true"]::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--selectionBorder);pointer-events:none}
+.launcher-button:focus-visible{outline:1px solid var(--selectionBorderExtended)!important;outline-offset:-1px!important}
+.show-desktop{flex:0 0 32px!important;width:32px!important;height:34px!important;margin-left:0!important;padding:0!important;border:0!important;border-left:1px solid rgba(255,255,255,.22)!important;border-radius:0!important;background:transparent!important}
+.show-desktop img{display:block!important;width:16px!important;height:16px!important;object-fit:contain;opacity:.78;filter:brightness(0) invert(1)}
+[data-plasma-theme=light] .show-desktop img{filter:none}
+.plasma-login[hidden]{display:none!important}
+.fedora-boot{position:fixed;inset:0;z-index:300;overflow:hidden;background:#050505;color:#e8e8e8;font-family:PerfectDOS,monospace;opacity:1;transition:none;isolation:isolate}
+.fedora-boot.is-leaving{opacity:0;pointer-events:none}
+.fedora-terminal{position:absolute;inset:clamp(16px,4vw,44px);overflow:hidden;font:clamp(11px,1.2vw,15px)/1.45 PerfectDOS,monospace;letter-spacing:.015em;color:#d8d8d8;text-shadow:0 0 4px #ffffff28}
+.fedora-terminal-head{margin-bottom:1.2em;color:#f2f2f2;white-space:pre-line}
+.fedora-terminal-lines{white-space:pre-wrap;overflow-wrap:anywhere}
+.fedora-terminal-line{min-height:1.45em}
+.fedora-ok{color:#4ee44e;font-weight:700}
+.fedora-terminal-line.warn{color:#f0c674}
+.fedora-boot-logo{position:absolute;left:50%;bottom:clamp(28px,7vh,64px);width:min(260px,56vw);height:auto;transform:translateX(-50%);object-fit:contain;animation:none!important;transition:none!important}
+.fedora-boot-spinner{position:absolute;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%);pointer-events:none}
+.fedora-boot-spinner{overflow:hidden}.fedora-boot-spinner i{display:block;width:960px;height:32px;background:url(assets/fedora/spinner-strip.png) 0 0/960px 32px no-repeat;animation:fedora-throbber 2s steps(30) infinite!important;will-change:transform}@keyframes fedora-throbber{to{transform:translateX(-960px)}}
+.fedora-boot.is-logo .fedora-terminal{display:none}
+.fedora-boot [hidden]{display:none!important}
+@media(max-width:560px){.system-tray{gap:4px!important}.system-tray .tray-button{width:24px}.clock{min-width:74px}.clock span:first-child{font-size:15px!important}.clock span:last-child{font-size:10.5px!important}.fedora-terminal{inset:18px 14px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.app-window,.launcher,.shell-popover:not([hidden]),.desktop-context:not([hidden]),.plasma-extra-menu:not([hidden]){animation-duration:.01ms}.fedora-boot-logo{animation-duration:.01ms!important}}
+.launcher-button img{filter:none!important;width:20px!important;height:20px!important}

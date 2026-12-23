@@ -1,0 +1,8 @@
+Breeze Plasma 6 cursor scheme
+
+The .cur files in this folder are copied from:
+https://github.com/black7375/Breeze-Cursors-for-Windows/tree/master/plasma6/output
+
+Repository: Breeze Cursors for Windows by black7375; Plasma 6 cursor contribution by IceflowRE. The upstream repository is distributed under Creative Commons Attribution 3.0 Unported (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
+
+This project uses the original cursor files directly. Animated .ani files from the upstream set are not included.

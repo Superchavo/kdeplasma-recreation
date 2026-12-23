@@ -1,0 +1,73 @@
+/* Breeze Plasma 6 cursor set by black7375, used as the simulation's default. */
+:root {
+  --breeze-cursor-default: url("assets/cursors/breeze-plasma6/default.cur");
+  --breeze-cursor-pointer: url("assets/cursors/breeze-plasma6/pointer.cur");
+  --breeze-cursor-text: url("assets/cursors/breeze-plasma6/text.cur");
+  --breeze-cursor-help: url("assets/cursors/breeze-plasma6/help.cur");
+  --breeze-cursor-crosshair: url("assets/cursors/breeze-plasma6/crosshair.cur");
+  --breeze-cursor-forbidden: url("assets/cursors/breeze-plasma6/not-allowed.cur");
+  --breeze-cursor-move: url("assets/cursors/breeze-plasma6/all-scroll.cur");
+  --breeze-cursor-center: url("assets/cursors/breeze-plasma6/center_ptr.cur");
+  --breeze-cursor-pencil: url("assets/cursors/breeze-plasma6/pencil.cur");
+  --breeze-cursor-ns: url("assets/cursors/breeze-plasma6/size_ver.cur");
+  --breeze-cursor-ew: url("assets/cursors/breeze-plasma6/size_hor.cur");
+  --breeze-cursor-nwse: url("assets/cursors/breeze-plasma6/size_fdiag.cur");
+  --breeze-cursor-nesw: url("assets/cursors/breeze-plasma6/size_bdiag.cur");
+}
+body, .desktop, .plasma-login { cursor: var(--breeze-cursor-default), auto; }
+.desktop button:not(:disabled), .desktop a, .desktop [role="button"], .desktop input[type="button"], .desktop input[type="submit"], .desktop input[type="range"],
+.plasma-login button:not(:disabled), .plasma-login a, .plasma-login select { cursor: var(--breeze-cursor-pointer), pointer; }
+.desktop button.desktop-icon, .desktop button.clock { cursor: var(--breeze-cursor-default), auto; }
+.desktop input[type="text"], .desktop input[type="search"], .desktop input[type="password"], .desktop textarea, .desktop [contenteditable="true"] { cursor: var(--breeze-cursor-text), text; }
+.desktop :disabled, .plasma-login :disabled { cursor: var(--breeze-cursor-forbidden), not-allowed; }
+.desktop .window-titlebar, .desktop .window-titlebar:active { cursor: var(--breeze-cursor-move), move; }
+.desktop [data-cursor-role="help"] { cursor: var(--breeze-cursor-help), help; }
+.desktop [data-cursor-role="crosshair"] { cursor: var(--breeze-cursor-crosshair), crosshair; }
+.desktop [data-cursor-role="move"] { cursor: var(--breeze-cursor-move), move; }
+.desktop [data-cursor-role="center"] { cursor: var(--breeze-cursor-center), default; }
+.desktop [data-cursor-role="pencil"] { cursor: var(--breeze-cursor-pencil), crosshair; }
+.desktop [data-cursor-role="resize-ns"] { cursor: var(--breeze-cursor-ns), ns-resize; }
+.desktop [data-cursor-role="resize-ew"] { cursor: var(--breeze-cursor-ew), ew-resize; }
+.desktop [data-cursor-role="resize-nwse"] { cursor: var(--breeze-cursor-nwse), nwse-resize; }
+.desktop [data-cursor-role="resize-nesw"] { cursor: var(--breeze-cursor-nesw), nesw-resize; }
+.desktop.custom-cursor,
+.desktop.custom-cursor * { cursor: var(--desktop-cursor) !important; }
+.cursor-skin { display: grid; grid-template-columns: 40px minmax(100px,1fr) auto auto; align-items: center; gap: 9px; margin-top: 18px; padding: 10px; border: 1px solid #41474d; border-radius: 5px; background: #31363b; }
+.cursor-preview { width: 38px; height: 38px; display: grid; place-items: center; overflow: hidden; border: 1px solid #4d5359; border-radius: 4px; background: #232629; color: #eff0f1; font-size: 24px; }
+.cursor-preview img { max-width: 32px; max-height: 32px; object-fit: contain; }
+.cursor-skin-copy { min-width: 0; display: grid; gap: 3px; }
+.cursor-skin-copy strong { font-size: 12px; font-weight: 500; }
+.cursor-skin-copy span { overflow: hidden; color: #bdc3c7; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.cursor-skin-copy small { color: #95a5a6; font-size: 10px; }
+.cursor-skin .secondary-button { min-height: 30px; padding: 0 9px; white-space: nowrap; }
+.cursor-skin .secondary-button:disabled { opacity: .48; }
+.cursor-error { min-height: 14px; margin: 4px 0 0; color: #ff8a80; font-size: 11px; }
+@media(max-width:700px) {
+  .cursor-skin { grid-template-columns: 36px minmax(70px,1fr) auto; gap: 6px; padding: 7px; }
+  .cursor-preview { width: 34px; height: 34px; }
+  .cursor-skin-copy small { display: none; }
+  .cursor-skin [data-cursor-reset] { grid-column: 3; }
+}
+
+.desktop [data-cursor-role="progress"] { cursor: var(--breeze-cursor-progress), progress; }
+.desktop [data-cursor-role="wait"] { cursor: var(--breeze-cursor-wait), wait; }
+.cursor-manager { margin-top: 17px; padding: 11px; border: 1px solid #41474d; border-radius: 5px; background: #31363b; }
+.cursor-theme-row { display: grid; grid-template-columns: 46px minmax(110px,1fr) minmax(150px,.9fr); align-items: center; gap: 11px; }
+.cursor-theme-row .cursor-preview { width: 44px; height: 44px; }
+.cursor-theme-row .cursor-preview img { max-width: 40px; max-height: 40px; image-rendering: auto; }
+.cursor-theme-row select, .cursor-role-row select { width: 100%; min-width: 0; min-height: 32px; padding: 4px 8px; border: 1px solid #4d5359; border-radius: 4px; color: #eff0f1; background: #232629; font-size: 12px; }
+.cursor-role-row { display: grid; grid-template-columns: 84px minmax(130px,1fr) auto auto; align-items: center; gap: 8px; margin-top: 12px; padding-top: 11px; border-top: 1px solid #444a50; }
+.cursor-role-row label { color: #bdc3c7; font-size: 12px; }
+.cursor-role-name { color: #9eabb4; font-size: 11px; }
+.cursor-role-row .secondary-button, .cursor-manager-footer .secondary-button { min-height: 30px; padding: 0 10px; white-space: nowrap; }
+.cursor-manager-footer { min-height: 28px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.cursor-manager-footer .cursor-error { flex: 1; margin: 0; }
+.cursor-manager [data-cursor-reset]:disabled { opacity: .48; }
+@media(max-width:700px) {
+  .cursor-theme-row { grid-template-columns: 40px minmax(75px,1fr); gap: 8px; }
+  .cursor-theme-row .cursor-preview { width: 38px; height: 38px; }
+  .cursor-theme-row select { grid-column: 1 / -1; }
+  .cursor-role-row { grid-template-columns: 72px minmax(100px,1fr) auto; gap: 6px; }
+  .cursor-role-name { grid-column: 2; grid-row: 2; }
+  .cursor-role-row [data-cursor-upload] { grid-column: 3; grid-row: 1 / span 2; }
+}

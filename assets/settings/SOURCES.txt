@@ -1,0 +1,7 @@
+Breeze and Breeze Dark desktop previews by KDE, resized as WebP from the
+Plasma Workspace look-and-feel packages:
+
+https://invent.kde.org/plasma/plasma-workspace/-/tree/master/lookandfeel/org.kde.breeze/contents/previews
+https://invent.kde.org/plasma/plasma-workspace/-/tree/master/lookandfeel/org.kde.breezedark/contents/previews
+
+The Automatic preview combines the two images in CSS.

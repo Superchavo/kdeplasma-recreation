@@ -1,0 +1,130 @@
+{
+  "gimp": [
+    {
+      "path": "assets/kde/screenshots/gimp/image-1_1248x702@1.png",
+      "caption": "Scene 4 cut 15 of \"ZeMarmot\" being edited in GIMP. Illustration by Aryeom (CC by-sa 4.0 International)",
+      "url": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-1_1248x702@1.png"
+    },
+    {
+      "path": "assets/kde/screenshots/gimp/image-2_1248x681@1.png",
+      "caption": "Gull on beach photograph being edited in GIMP. Photo by Iana (CC by-sa 4.0 International)",
+      "url": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-2_1248x681@1.png"
+    },
+    {
+      "path": "assets/kde/screenshots/gimp/image-3_1248x681@1.png",
+      "caption": "Portrait of Sofiia being edited in GIMP. Photo by Sofia (CC by-sa 4.0 International)",
+      "url": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-3_1248x681@1.png"
+    }
+  ],
+  "inkscape": [
+    {
+      "path": "assets/kde/screenshots/inkscape/image-1_1248x767@1.png",
+      "caption": "Editing a Flatpak Logo",
+      "url": "https://dl.flathub.org/media/org/inkscape/Inkscape/d06b79da7ad6df73032683fbcf8c4d56/screenshots/image-1_1248x767@1.png"
+    },
+    {
+      "path": "assets/kde/screenshots/inkscape/image-2_1248x765@1.png",
+      "caption": "Multipage editing",
+      "url": "https://dl.flathub.org/media/org/inkscape/Inkscape/d06b79da7ad6df73032683fbcf8c4d56/screenshots/image-2_1248x765@1.png"
+    },
+    {
+      "path": "assets/kde/screenshots/inkscape/image-3_1248x764@1.png",
+      "caption": "Editing with Inkscape",
+      "url": "https://dl.flathub.org/media/org/inkscape/Inkscape/d06b79da7ad6df73032683fbcf8c4d56/screenshots/image-3_1248x764@1.png"
+    }
+  ],
+  "libreoffice": [
+    {
+      "path": "assets/kde/screenshots/libreoffice/image-1_1248x873@1.png",
+      "caption": "Sample Writer document",
+      "url": "https://dl.flathub.org/media/org/libreoffice/LibreOffice/3769c6be26c9f9197365491234c3694d/screenshots/image-1_1248x873@1.png"
+    },
+    {
+      "path": "assets/kde/screenshots/libreoffice/image-2_orig.png",
+      "caption": "Sample Calc document",
+      "url": "https://dl.flathub.org/media/org/libreoffice/LibreOffice/3769c6be26c9f9197365491234c3694d/screenshots/image-2_orig.png"
+    },
+    {
+      "path": "assets/kde/screenshots/libreoffice/image-3_orig.png",
+      "caption": "Sample Impress document",
+      "url": "https://dl.flathub.org/media/org/libreoffice/LibreOffice/3769c6be26c9f9197365491234c3694d/screenshots/image-3_orig.png"
+    }
+  ],
+  "firefox": [
+    {
+      "path": "assets/kde/screenshots/firefox/org.mozilla.firefox-af5d1ae7c121ea4864b3c5a1098f8f9c.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org.mozilla.firefox-stable/1248x702/org.mozilla.firefox-af5d1ae7c121ea4864b3c5a1098f8f9c.png"
+    },
+    {
+      "path": "assets/kde/screenshots/firefox/org.mozilla.firefox-c6f98b38b8b28b113a75a6b34037b759.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org.mozilla.firefox-stable/1248x702/org.mozilla.firefox-c6f98b38b8b28b113a75a6b34037b759.png"
+    },
+    {
+      "path": "assets/kde/screenshots/firefox/org.mozilla.firefox-60e855c1f4180607e40c9762a0fb9fa6.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org.mozilla.firefox-stable/1248x702/org.mozilla.firefox-60e855c1f4180607e40c9762a0fb9fa6.png"
+    }
+  ],
+  "vlc": [
+    {
+      "path": "assets/kde/screenshots/vlc/image-1_orig.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org/videolan/VLC/c1c97dde88a22efc4a61b9737d318570/screenshots/image-1_orig.png"
+    },
+    {
+      "path": "assets/kde/screenshots/vlc/image-2_orig.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org/videolan/VLC/c1c97dde88a22efc4a61b9737d318570/screenshots/image-2_orig.png"
+    },
+    {
+      "path": "assets/kde/screenshots/vlc/image-3_orig.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org/videolan/VLC/c1c97dde88a22efc4a61b9737d318570/screenshots/image-3_orig.png"
+    }
+  ],
+  "audacity": [
+    {
+      "path": "assets/kde/screenshots/audacity/image-1_orig.png",
+      "caption": "Main Window",
+      "url": "https://dl.flathub.org/media/org/audacityteam/Audacity/4f611ff783630fd884cc53fd9d962407/screenshots/image-1_orig.png"
+    }
+  ],
+  "chromium": [
+    {
+      "path": "assets/kde/screenshots/chromium/image-1_1248x702@1.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org/chromium/Chromium/589940edca0b6e2e62877e13faf3e775/screenshots/image-1_1248x702@1.png"
+    }
+  ],
+  "thunderbird": [
+    {
+      "path": "assets/kde/screenshots/thunderbird/org.mozilla.Thunderbird-6d680df8fa5a1a0c374882c019e09714.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org.mozilla.Thunderbird-stable/1248x702/org.mozilla.Thunderbird-6d680df8fa5a1a0c374882c019e09714.png"
+    },
+    {
+      "path": "assets/kde/screenshots/thunderbird/org.mozilla.Thunderbird-70c1d7576c238e58e02e7ae0fcb7906b.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org.mozilla.Thunderbird-stable/1248x702/org.mozilla.Thunderbird-70c1d7576c238e58e02e7ae0fcb7906b.png"
+    }
+  ],
+  "minetest": [
+    {
+      "path": "assets/kde/screenshots/minetest/image-1_1248x659@1.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/screenshots/image-1_1248x659@1.png"
+    },
+    {
+      "path": "assets/kde/screenshots/minetest/image-2_orig.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/screenshots/image-2_orig.png"
+    },
+    {
+      "path": "assets/kde/screenshots/minetest/image-3_orig.png",
+      "caption": "Official application screenshot",
+      "url": "https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/screenshots/image-3_orig.png"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Breeze icons (KDE breeze-icons, LGPL-3.0): https://github.com/KDE/breeze-icons

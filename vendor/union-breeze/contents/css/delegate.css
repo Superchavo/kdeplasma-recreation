@@ -1,0 +1,313 @@
+/*
+ * SPDX-License-Identifier: BSD-2-Clause
+ * SPDX-FileCopyrightText: 2025 Arjen Hiemstra <ahiemstra@heimr.nl>
+ */
+
+/*
+ * View delegates
+ */
+
+:root
+{
+    --delegate-spacing: var(--medium-spacing);
+    --delegate-padding: var(--small-spacing);
+    --delegate-total-padding: 10px; /* spacing + padding */
+    --focus-highlight-color: mix(var(--highlight-color), var(--view-background-color), 0.45);
+}
+
+itemdelegate,
+checkdelegate,
+radiodelegate,
+switchdelegate,
+swipedelegate,
+itemviewitem
+{
+    padding: var(--delegate-total-padding);
+    inset: var(--delegate-spacing);
+
+    width: var(--icon-size-small);
+    height: var(--icon-size-small);
+    layout-alignment: content fill fill 0;
+    spacing: var(--medium-spacing);
+
+    border-radius: var(--corner-radius);
+
+
+    & > * {
+        layout-alignment: content fill fill 0;
+    }
+
+    &::part(icon)
+    {
+        width: var(--icon-size-smallmedium);
+        height: var(--icon-size-smallmedium);
+        layout-alignment: content start center 0;
+        color: var(--window-text-color);
+    }
+
+    &::part(text)
+    {
+        layout-alignment: content fill center 0;
+        color: var(--window-text-color);
+        text-wrap-mode: wrap;
+    }
+
+    &.alternating-colors
+    {
+        background-color: var(--view-background-alternate-color);
+    }
+
+    &.inside-table,
+    &.inside-list
+    {
+        inset: 0px;
+        border-radius: 0px;
+    }
+
+    &.inside-table {
+        padding: var(--delegate-padding);
+        text-wrap-mode: no-wrap;
+    }
+
+    &.inside-list.hover-enabled {
+        &:hovered,
+        &:active-focus,
+        &:pressed,
+        &:highlighted
+        {
+            border-radius: var(--corner-radius);
+        }
+    }
+
+    &:hovered
+    {
+        border: 1px solid var(--highlight-color);
+        background-color: var(--highlight-hover-color);
+    }
+
+    &:active-focus
+    {
+        border: 1px solid var(--highlight-color);
+        background-color: var(--highlight-hover-color);
+        outline: 2px solid var(--focus-color);
+    }
+
+    &:pressed,
+    &:highlighted
+    {
+        border: 1px solid var(--highlight-color);
+        background-color: var(--highlight-color);
+
+        &::part(icon),
+        &::part(text) {
+            color: var(--highlight-text-color);
+        }
+    }
+
+    &:disabled {
+        background-color: transparent;
+        border: none;
+
+        &::part(icon),
+        &::part(text) {
+            color: var(--window-disabled-text-color);
+        }
+    }
+
+    &[display="text-under-icon"] {
+        width: var(--icon-size-large);
+        height: var(--icon-size-large);
+
+        &::part(icon)
+        {
+            width: var(--icon-size-medium);
+            height: var(--icon-size-medium);
+            layout-alignment: content center stack-center 0;
+        }
+
+        &::part(text)
+        {
+            layout-alignment: content center stack-center 1;
+        }
+    }
+
+    &::part(indicator),
+    &::part(track)
+    {
+        layout-alignment: content start center -1;
+    }
+}
+
+itemdelegate,
+checkdelegate,
+radiodelegate,
+switchdelegate,
+swipedelegate
+{
+    /*
+     We want to have some separation between delegates in a list, but we cannot
+     control list spacing, nor do we want to use that since the list spacing is
+     not considered to be part of any delegate so ends up as "dead space". So we
+     use insets to "fake" the spacing. Ideally, the inset would be
+     `--delegate-spacing / 2` but doing that leads to only half the wanted space
+     at the list's top and bottom items. Since we lack first/last child support,
+     we fake it by having the spacing all at the top, except for the last item
+     in the list.
+     This is skipped for ItemViewItem as QtWidgets do not support this behavior.
+     */
+    inset-bottom: 0px;
+    padding-bottom: var(--delegate-padding);
+
+    &.inside-list.hover-enabled {
+        &:hovered,
+        &:active-focus,
+        &:pressed,
+        &:highlighted
+        {
+            inset: var(--delegate-spacing);
+            inset-bottom: 0px;
+
+            &.last-in-list {
+                padding-bottom: var(--delegate-total-padding);
+                inset-bottom: var(--delegate-spacing);
+            }
+        }
+    }
+
+    &.last-in-list
+    {
+        padding-bottom: var(--delegate-total-padding);
+        inset-bottom: var(--delegate-spacing);
+    }
+}
+
+/* ItemViewItem delegate is often misused by QtWidgets applications, so
+ * we do not allow layouting inside it. */
+itemviewitem {
+    inset: 2px;
+    padding: var(--medium-spacing);
+    height: 36px; /* 32px + inset(2px + 2px) */
+
+    &::part(icon) {
+        width: var(--small-element-size);
+        height: var(--small-element-size);
+    }
+
+    &::part(checkbox) {
+        width: var(--small-element-size);
+        height: var(--small-element-size);
+    }
+
+    &::part(text) {
+        text-wrap-mode: no-wrap;
+        text-elide: right;
+    }
+
+    &[position="invalid"] {
+        inset: 0px;
+        border-radius: 0px;
+    }
+
+    &[position="beginning"] {
+        inset-right: 0px;
+        border-right: none;
+        border-top-right-radius: 0px;
+        border-bottom-right-radius: 0px;
+    }
+
+    &[position="middle"] {
+        inset-left: 0px;
+        inset-right: 0px;
+        border-right: none;
+        border-left: none;
+        border-radius: 0px;
+    }
+
+    &[position="end"] {
+        inset-left: 0px;
+        border-left: none;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+    }
+
+    &.inside-table {
+        inset: 0px;
+        &[position="invalid"],
+        &[position="beginning"],
+        &[position="middle"],
+        &[position="end"]{
+            border: none;
+            border-radius: 0px;
+        }
+        &.hover-enabled {
+            inset: 0px;
+        }
+    }
+
+    &.inside-list {
+        &[display="text-below-icon"],
+        &[display="text-above-icon"]
+        {
+            text-wrap-mode: wrap;
+        }
+        &.hover-enabled {
+            inset: 2px;
+        }
+    }
+
+    &::part(branch) {
+        width: var(--medium-element-size);
+        height: var(--icon-size-small);
+        color: var(--view-text-color);
+        icon-name: "arrow-right-symbolic";
+        layout-alignment: item start center -1;
+    }
+
+    &.expanded::part(branch) {
+        icon-name: "arrow-down-symbolic"
+    }
+
+    &:disabled {
+        &::part(branch) {
+            color: var(--view-disabled-text-color);
+        }
+    }
+}
+
+/* Dolphin fileitem */
+itemviewitem.graphicsitem {
+    &:highlighted {
+        background-color: modify-color(var(--highlight-color) set-alpha 0.75);
+        border: none;
+    }
+}
+
+/* Dolphin file highlights */
+focusframe.graphicsitem {
+    background-color: transparent;
+    border: 1.25px solid var(--highlight-color);
+    border-radius: var(--corner-radius);
+    inset: 2px;
+    &:highlighted {
+        border: 1.75px solid var(--highlight-color);
+    }
+}
+
+/* For delegates with known indicators, place the indicator at the top left and
+ * reduce the effective indicator size to 0. This ensures the indicator will be
+ * placed inside the content item. */
+checkdelegate,
+radiodelegate
+{
+    &[display="text-under-icon"]::part(indicator) {
+        layout-alignment: content start start -1;
+        /* -(var(--icon-size-small)) */
+        margin-right: -16px;
+    }
+}
+
+switchdelegate[display="text-under-icon"]::part(track) {
+    layout-alignment: content start start -1;
+    margin-right: -36px;
+    margin-top: var(--small-spacing);
+}

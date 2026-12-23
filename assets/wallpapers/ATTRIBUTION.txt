@@ -1,0 +1,46 @@
+KDE plasma-workspace-wallpapers artwork downloaded from https://github.com/KDE/plasma-workspace-wallpapers (master).
+Converted from upstream JPEG XL to optimized WebP for browser use. Hanabi was not downloaded or altered.
+License references: CC-BY-SA-4.0 https://creativecommons.org/licenses/by-sa/4.0/ · LGPLv3 https://www.gnu.org/licenses/lgpl-3.0.html
+
+Altai — Alesya Khoteeva — CC-BY-SA-4.0 — Altai/
+Autumn 5.5 — RJ Quiralta — LGPLv3 — Autumn/
+By the water — Maciej Wiklo — LGPLv3 — BytheWater/
+Canopée — Ken Vermette — LGPLv3 — Canopee/
+Cascade — Ken Vermette — LGPLv3 — Cascade/
+Cluster — Ken Vermette — LGPLv3 — Cluster/
+Coast — Krystian Zajdel — CC-BY-SA-4.0 — Coast/
+Cold Ripple — Risto Saukonpää — LGPLv3 — ColdRipple/
+Colorful Cups — Dmitri Popov — LGPLv3 — ColorfulCups/
+Darkest Hour — Risto Saukonpää — LGPLv3 — DarkestHour/
+Elarun — Nuno Pinheiro — LGPLv3 — Elarun/
+Evening Glow — Ian Hex — LGPLv3 — EveningGlow/
+Fallen Leaf — Martin Klapetek — LGPLv3 — FallenLeaf/
+Flow — Sandra Smukaste — CC-BY-SA-4.0 — Flow/
+Flying Konqui — Timothée Giet — LGPLv3 — FlyingKonqui/
+Grey — Sigi Sagi — LGPLv3 — Grey/
+Honeywave — Ken Vermette — CC-BY-SA-4.0 — Honeywave/
+Ice Cold — Santiago Cézar — CC-BY-SA-4.0 — IceCold/
+Kay — ruvkr — CC-BY-SA-4.0 — Kay/
+Kite — Risto Saukonpää — LGPLv3 — Kite/
+Kokkini — Ken Vermette — LGPLv3 — Kokkini/
+Milky Way — ruvkr — CC-BY-SA-4.0 — MilkyWay/
+Mountain — Andy Betts — CC-BY-SA-4.0 — Mountain/
+Nexus — Krystian Zajdel — CC-BY-SA-4.0 — Nexus/
+Nuvole — Krystian Zajdel — CC-BY-SA-4.0 — Nuvole/
+One Stands Out — Risto Saukonpää — LGPLv3 — OneStandsOut/
+Opal — Ken Vermette — LGPLv3 — Opal/
+Orionids — Krystian Zajdel — CC-BY-SA-4.0 — Orionids/
+Pastel Hills — Lionel — LGPLv3 — PastelHills/
+Patak — Áron Kovács — CC-BY-SA-4.0 — Patak/
+Path — Risto Saukonpää — LGPLv3 — Path/
+Safe Landing — Louis Durrant — CC-BY-SA-4.0 — SafeLanding/
+Scarlet Tree — axo1otl — CC-BY-SA-4.0 — ScarletTree/
+Shell — Lucas Andrade — CC-BY-SA-4.0 — Shell/
+Sub-Arctic — Krystian Zajdel — CC-BY-SA-4.0 — Sub-Arctic/
+summer 1am — Risto Saukonpää — LGPLv3 — summer_1am/
+Volna — Nikita Babin — CC-BY-SA-4.0 — Volna/
+Waterfall — Krystian Zajdel — CC-BY-SA-4.0 — Waterfall/
+
+Downloaded HTTPS icon assets:
+https://community.kde.org/images.community/f/f6/Mascot-konqi-kde30logo-30-gear-kde.png
+https://dl.flathub.org/media/org/kde/neochat/80a976562c943e99a6aa12da4ae19799/icons/128x128@2/org.kde.neochat.png

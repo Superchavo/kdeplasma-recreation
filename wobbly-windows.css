@@ -1,0 +1,5 @@
+/* Visual deformation never modifies the layout frame or its hit-test origin. */
+.app-window { box-sizing: border-box; max-width: 100%; max-height: calc(100% - 56px); }
+.app-window.window-wobbling { will-change: filter; }
+.app-window.window-dragging > .window-titlebar { cursor: grabbing; }
+.window-layer:has(.window-dragging) iframe { pointer-events: none; }

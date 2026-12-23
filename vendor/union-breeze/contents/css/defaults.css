@@ -1,0 +1,13 @@
+/*
+ * SPDX-License-Identifier: BSD-2-Clause
+ * SPDX-FileCopyrightText: 2025 Arjen Hiemstra <ahiemstra@heimr.nl>
+ */
+
+/*
+ * Global defaults that should apply to all elements.
+ */
+
+*::part(icon) {
+    width: var(--icon-size-small);
+    height: var(--icon-size-small);
+}

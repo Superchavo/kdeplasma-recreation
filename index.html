@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#232629" />
+    <title>Plasma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hack&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="shell.css" />
+    <link rel="stylesheet" href="desktop-selection.css" />
+    <link rel="stylesheet" href="cursor-skin.css" />
+    <link rel="stylesheet" href="login.css" />
+    <link rel="stylesheet" href="firefox.css" />
+    <link rel="stylesheet" href="kwrite.css" />
+    <link rel="stylesheet" href="dolphin-import.css" />
+    <link rel="stylesheet" href="kolourpaint.css" />
+    <link rel="stylesheet" href="krita.css" />
+    <link rel="stylesheet" href="krita-splash.css" />
+    <link rel="stylesheet" href="gcompris.css" />
+    <link rel="stylesheet" href="kdenlive.css" />
+    <link rel="stylesheet" href="messenger.css" />
+    <link rel="stylesheet" href="kcalc.css" />
+    <link rel="stylesheet" href="kmines.css" />
+    <link rel="stylesheet" href="gwenview.css" />
+    <link rel="stylesheet" href="konnect.css" />
+    <link rel="stylesheet" href="plasma-extras.css" />
+    <link rel="stylesheet" href="system-monitor.css" />
+    <link rel="stylesheet" href="system-settings.css" />
+    <link rel="stylesheet" href="discover.css" />
+    <link rel="stylesheet" href="plasma-finish.css" />
+    <link rel="stylesheet" href="session-performance.css" />
+    <link rel="stylesheet" href="touch-context.css" />
+    <link rel="stylesheet" href="wobbly-windows.css" />
+    <link rel="stylesheet" href="breeze_dark.css" />
+    <link id="breeze-light-theme" rel="stylesheet" href="breeze_light.css" disabled />
+    <link rel="icon" href="assets/breeze/plasma-logo-light.svg" type="image/svg+xml" />
+    <script type="module" src="desktop.js"></script>
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-caret" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9m-5.5-6a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <section class="fedora-boot" id="fedora-boot" aria-label="Fedora Linux startup" aria-live="polite">
+      <div class="fedora-terminal" aria-hidden="false"><div class="fedora-terminal-head">Booting `Fedora Linux (7.2.15-300.fc45.x86_64) 45 (KDE Plasma Desktop Edition)'</div><div class="fedora-terminal-lines"></div></div>
+      <div class="fedora-boot-spinner" aria-hidden="true" hidden><i></i></div>
+      <img class="fedora-boot-logo" src="assets/fedora/fedora-logo.png" alt="Fedora" hidden />
+    </section>
+
+    <section class="plasma-login" id="plasma-login" aria-label="Login screen" inert>
+      <header class="login-clock"><div id="login-time"></div><div id="login-date"></div></header>
+      <div class="login-avatar" aria-hidden="true"><img src="assets/profile/konqi-avatar.png" alt="" /></div>
+      <div class="login-username" id="login-username">plasma</div>
+      <form class="login-form" id="login-form">
+        <input type="hidden" name="username" value="plasma" autocomplete="username" />
+        <div class="login-password-row">
+          <input id="login-password" type="password" aria-label="Password" autocomplete="current-password" spellcheck="false" required aria-describedby="login-hint login-error" />
+          <button class="login-submit" type="submit" aria-label="Log In"><img src="assets/breeze/login/go-next.svg" alt="" /></button>
+        </div>
+        <p class="login-hint" id="login-hint">Password is the same as the OS name shown above.</p>
+        <p class="login-error" id="login-error" role="alert"></p>
+      </form>
+      <nav class="login-actions" aria-label="System actions">
+        <button type="button" data-login-action="sleep"><img src="assets/breeze/login/system-suspend.svg" alt="" /><span>Sleep</span></button>
+        <button type="button" data-login-action="restart"><img src="assets/breeze/login/view-refresh.svg" alt="" /><span>Restart</span></button>
+        <button type="button" data-login-action="shutdown"><img src="assets/breeze/login/system-shutdown.svg" alt="" /><span>Shut Down</span></button>
+        <button type="button" data-login-action="other" aria-expanded="false" aria-controls="login-other"><img src="assets/breeze/login/system-user-prompt.svg" alt="" /><span>Other...</span></button>
+      </nav>
+      <div class="login-other" id="login-other" hidden>
+        <label for="login-session">Desktop session</label>
+        <select id="login-session"><option value="wayland">Plasma (Wayland)</option><option value="x11">Plasma (X11)</option></select>
+      </div>
+      <dialog class="login-confirm" id="login-confirm" aria-labelledby="login-confirm-title">
+        <h2 id="login-confirm-title"></h2><p id="login-confirm-copy"></p>
+        <form method="dialog"><button value="cancel" autofocus>Cancel</button><button id="login-confirm-ok" value="confirm"></button></form>
+      </dialog>
+      <div class="login-system-state" id="login-system-state" hidden tabindex="-1" role="button" aria-label="Wake up">
+        <div class="shutdown-summary">
+          <img class="shutdown-avatar" src="assets/profile/konqi-avatar.png" alt="" />
+          <strong class="shutdown-username">plasma</strong>
+          <span id="login-system-message"></span>
+        </div>
+      </div>
+    </section>
+
+    <main class="desktop" aria-label="KDE Plasma desktop" inert aria-hidden="true">
+      <section class="boot-splash" id="boot-splash" aria-hidden="true">
+        <div class="ksplash-content">
+          <img class="ksplash-logo" src="assets/ksplash/plasma.svg" alt="" />
+          <img class="ksplash-busy" src="assets/ksplash/busywidget.svg" alt="" />
+          <div class="ksplash-credit"><span>Plasma made by KDE</span><img src="assets/ksplash/kde.svg" alt="" /></div>
+        </div>
+      </section>
+      <section class="desktop-icons" aria-label="Desktop">
+        <button class="desktop-icon" data-desktop-item="home" aria-label="Home folder">
+          <img src="assets/breeze/user-home.svg" alt="" /><span>Home</span>
+        </button>
+        <button class="desktop-icon" data-desktop-item="trash" aria-label="Trash">
+          <img src="assets/breeze/user-trash.svg" alt="" /><span>Trash</span>
+        </button>
+        <button class="desktop-icon" data-desktop-item="downloads" aria-label="Downloads folder">
+          <img src="assets/breeze/places-folder.svg" alt="" /><span>Downloads</span>
+        </button>
+      </section>
+
+      <div class="window-layer" id="window-layer" aria-live="off"></div>
+      <div class="desktop-context" id="desktop-context" hidden></div>
+      <div class="shell-popover" id="shell-popover" hidden></div>
+      <div class="shell-dialog-layer" id="shell-dialog-layer"></div>
+
+      <section class="about-window" id="about-kde" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+        <header class="about-titlebar"><img src="assets/breeze/plasma-logo-light.svg" alt="" /><span id="about-title">About KDE — Dolphin</span><span class="window-spacer"></span><button class="window-control" id="about-close" aria-label="Close">×</button></header>
+        <div class="about-tabs"><button class="selected" type="button" data-about-tab="about">About</button><button type="button" data-about-tab="bugs">Report Bugs or Wishes</button><button type="button" data-about-tab="join">Join KDE</button><button type="button" data-about-tab="support">Support KDE</button></div>
+        <div class="about-body">
+          <img class="about-konqi" src="assets/konqi-about.png" alt="Konqi, the KDE mascot" />
+          <div class="about-copy">
+            <div class="about-brand"><img src="assets/breeze/plasma-logo-light.svg" alt="" /><h2>KDE - Be Free!</h2></div>
+            <p>KDE is a worldwide community of software engineers, artists, writers, translators and other volunteers committed to Free Software development. KDE produces the Plasma desktop environment, hundreds of applications and many software libraries that support them.</p>
+            <p>KDE is a cooperative enterprise: no single entity controls its direction or products. We work together to build the world’s finest Free Software. Everyone is welcome to join and contribute to KDE, including you.</p>
+            <p>Visit <a class="about-link" href="https://kde.org" data-about-url="https://kde.org">https://kde.org</a> to learn more about the KDE community and its software.</p>
+          </div>
+        </div>
+        <footer class="about-footer"><button id="about-done">Close</button></footer>
+      </section>
+
+      <section class="launcher" id="launcher" aria-label="Application launcher" hidden>
+        <header class="launcher-header">
+          <div class="launcher-user"><img class="launcher-avatar" src="assets/profile/konqi-avatar.png" alt=""><span>Plasma</span></div>
+          <label class="launcher-search"><svg><use href="#i-search"/></svg><input id="app-search" type="search" placeholder="Search…" autocomplete="off" /></label>
+        </header>
+        <div class="launcher-main">
+          <nav class="launcher-categories" aria-label="Application categories">
+            <button class="category-entry active" data-category="favorites"><img src="assets/breeze/category-favorites.svg" alt="" /><span>Favorites</span></button>
+            <button class="category-entry" data-category="all"><img src="assets/breeze/category-all.svg" alt="" /><span>All Applications</span></button>
+            <button class="category-entry" data-category="internet"><img src="assets/breeze/category-internet.svg" alt="" /><span>Internet</span></button>
+            <button class="category-entry" data-category="settings"><img src="assets/breeze/category-settings.svg" alt="" /><span>Settings</span></button>
+            <button class="category-entry" data-category="graphics"><img src="assets/kolourpaint/kolourpaint.svg" alt="" /><span>Graphics</span></button>
+            <button class="category-entry" data-category="games"><img src="assets/apps/kmines.png" alt="" /><span>Games</span></button>
+            <button class="category-entry" data-category="utilities"><img src="assets/kwrite/kwrite.svg" alt="" /><span>Utilities</span></button>
+            <button class="category-entry" data-category="system"><img src="assets/breeze/category-system.svg" alt="" /><span>System</span></button>
+          </nav>
+          <div class="launcher-content">
+            <div class="launcher-caption" id="category-title">Favorites</div>
+            <div class="launcher-app-grid">
+              <button class="app-entry" data-name="discover software center centre install applications packages updates flatpak addons" data-app="discover" data-categories="favorites all system"><span class="app-symbol"><img src="assets/kde/breeze-icons/plasmadiscover.svg" alt="" /></span><span>Discover</span></button>
+              <button class="app-entry" data-discover-installed="krita" data-name="krita digital painting graphics illustration animation brush editor" data-app="krita" data-categories="favorites all graphics"><span class="app-symbol"><img src="assets/kde/applications/org.kde.krita.svg" alt="" /></span><span>Krita</span></button>
+              <button class="app-entry" data-discover-installed="gcompris" data-name="gcompris education learning children activities games reading maths science" data-app="gcompris" data-categories="favorites all games"><span class="app-symbol"><img src="assets/kde/applications/org.kde.gcompris.svg" alt="" /></span><span>GCompris</span></button>
+              <button class="app-entry" data-discover-installed="kdenlive" data-name="kdenlive video editor film editing timeline effects multimedia" data-app="kdenlive" data-categories="favorites all graphics"><span class="app-symbol"><img src="assets/kde/applications/org.kde.kdenlive.svg" alt="" /></span><span>Kdenlive</span></button>
+              <button class="app-entry" data-name="kolourpaint paint raster image editor draw graphics png jpg bmp" data-app="kolourpaint" data-categories="all graphics"><span class="app-symbol"><img src="assets/kolourpaint/kolourpaint.svg" alt="" /></span><span>KolourPaint</span></button>
+              <button class="app-entry" data-name="gwenview image viewer pictures photos wallpapers" data-app="gwenview" data-categories="all graphics"><span class="app-symbol"><img src="assets/gwenview/gwenview.svg" alt="" /></span><span>Gwenview</span></button>
+              <button class="app-entry" data-name="kwrite text editor notes markdown json bash python" data-app="kwrite" data-categories="all utilities"><span class="app-symbol"><img src="assets/kwrite/kwrite.svg" alt="" /></span><span>KWrite</span></button>
+              <button class="app-entry" data-name="kcalc calculator scientific math" data-app="kcalc" data-categories="all utilities"><span class="app-symbol"><img src="assets/apps/kcalc.svg" alt="" /></span><span>KCalc</span></button>
+              <button class="app-entry" data-name="kmines minesweeper mines game" data-app="kmines" data-categories="all games"><span class="app-symbol"><img src="assets/apps/kmines.png" alt="" /></span><span>KMines</span></button>
+              <button class="app-entry" data-name="konsole terminal bash" data-app="konsole" data-categories="favorites all system"><span class="app-symbol"><img src="assets/breeze/utilities-terminal.png" alt="" /></span><span>Konsole</span></button>
+              <button class="app-entry" data-name="system monitor process cpu memory" data-app="system-monitor" data-categories="all system"><span class="app-symbol"><img src="assets/kde/breeze-icons/utilities-system-monitor.svg" alt="" /></span><span>System Monitor</span></button>
+              <button class="app-entry" data-name="dolphin file manager" data-app="dolphin" data-categories="favorites all system"><span class="app-symbol dolphin"><img src="assets/breeze/org.kde.dolphin.svg" alt="" /></span><span>Dolphin</span></button>
+              <button class="app-entry" data-name="system settings" data-app="settings" data-categories="favorites all settings system"><span class="app-symbol settings"><img src="assets/breeze/systemsettings.svg" alt="" /></span><span>System Settings</span></button>
+              <button class="app-entry" data-name="firefox mozilla web browser" data-app="browser" data-categories="favorites all internet"><span class="app-symbol browser"><img src="assets/firefox/logo.svg" alt="" /></span><span>Firefox</span></button>
+              <button class="app-entry" data-name="neochat neo chat messenger chat room" data-app="messenger" data-categories="favorites all internet"><span class="app-symbol messenger-symbol"><img src="assets/apps/neochat-logo.png" alt="" /></span><span>NeoChat</span></button>
+              <button class="app-entry" data-name="konnect shared pc remote desktop" data-app="konnect" data-categories="all system"><span class="app-symbol"><img src="assets/apps/konnect-logo.png" alt="" /></span><span>Konnect</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="launcher-power-menu" id="launcher-power-menu" role="menu" aria-label="Power options" hidden><button type="button" role="menuitem" data-power-action="restart">Restart…</button><button type="button" role="menuitem" data-power-action="shutdown">Shut Down…</button></div>
+        <footer class="launcher-footer"><span>Applications</span><span class="launcher-footer-separator"></span><button class="launcher-place" data-app="dolphin" data-location="home">Places</button><span class="launcher-footer-separator"></span><span class="launcher-user-label">Plasma Desktop</span><span class="launcher-footer-spacer"></span><button class="launcher-power" aria-label="Power" aria-haspopup="menu" aria-expanded="false"><svg><use href="#i-power"/></svg></button></footer>
+      </section>
+
+      <nav class="panel boot-panel-hidden" aria-label="Panel">
+        <button class="panel-button launcher-button" id="launcher-toggle" aria-label="Application launcher" aria-expanded="false"><img src="assets/ksplash/plasma.svg" alt="" /></button>
+        <span class="panel-divider"></span>
+        <button class="panel-button pinned dolphin-icon" data-app="dolphin" aria-label="Dolphin"><img src="assets/breeze/org.kde.dolphin.svg" alt="" /></button>
+        <button class="panel-button pinned browser-icon" data-app="browser" aria-label="Firefox"><img src="assets/firefox/logo.svg" alt="" /></button>
+        <button class="panel-button pinned settings-icon" data-app="settings" aria-label="System Settings"><img src="assets/breeze/systemsettings.svg" alt="" /></button>
+        <button class="panel-button pinned" data-app="discover" aria-label="Discover"><img src="assets/kde/breeze-icons/plasmadiscover.svg" alt="" /></button>
+        <div class="task-manager" id="task-manager" aria-label="Open windows"></div>
+        <span class="panel-spacer"></span>
+        <div class="system-tray" aria-label="System tray">
+          <button class="tray-button" data-shell-popup="network" aria-label="Network"><img src="assets/breeze/network-wireless-symbolic.svg" alt="" /></button>
+          <button class="tray-button" data-shell-popup="audio" aria-label="Audio"><img src="assets/breeze/audio-volume-symbolic.svg" alt="" /></button>
+          <button class="tray-button" data-shell-popup="battery" aria-label="Battery"><img src="assets/breeze/battery-symbolic.svg" alt="" /></button>
+          <button class="tray-button" data-shell-popup="clipboard" aria-label="Clipboard"><img src="assets/breeze/klipper-symbolic.svg" alt="" /></button>
+          <button class="tray-button" data-shell-popup="notifications" aria-label="Notifications"><img src="assets/breeze/notifications.svg" alt="" /></button>
+          <button class="tray-button overflow" data-shell-popup="applets" aria-label="More system tray items"><svg><use href="#i-caret"/></svg></button>
+        </div>
+        <button class="clock" id="clock" data-shell-popup="calendar" aria-label="Date and time"><span id="clock-time"></span><span id="clock-date"></span></button>
+        <button class="panel-button show-desktop" id="show-desktop" aria-label="Show desktop" title="Show desktop"><img src="assets/windows-taskbar/desktop.png" alt="" /></button>
+      </nav>
+    </main>
+  </body>
+</html>

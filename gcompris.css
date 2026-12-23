@@ -1,0 +1,157 @@
+.window-content.gc-authentic{height:calc(100% - 38px);padding:0!important;overflow:hidden!important;background:#302315!important}
+.gc-authentic{position:relative;width:100%;height:100%;min-height:0;overflow:hidden}
+.gcr-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#302315}
+.gcr-frame{position:relative;flex:none;overflow:hidden;line-height:0;isolation:isolate}
+.gcr-screen-image{display:block;width:100%;height:100%;max-width:none;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.gcr-hotspot{position:absolute;z-index:3;margin:0;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.gcr-hotspot:hover{background:transparent}
+.gcr-hotspot:focus-visible{outline:3px solid #fff;outline-offset:-4px;background:#ffffff16}
+.gcr-home-tile:hover{outline:3px solid #fff8;outline-offset:-4px;background:#fff1}
+.gcr-menu-button{left:0;bottom:0;width:12%;height:16%;border-radius:0 100% 0 0}
+.gcr-menu-button:hover{background:#ffffff12}
+.gcr-progress-counter{position:absolute;z-index:4;left:2%;top:3%;min-width:54px;padding:5px 9px;border:2px solid #fff;border-radius:5px;background:#ffffffc9;color:#25372d;text-align:center;font:bold clamp(13px,2vw,21px)/1.2 system-ui,sans-serif}
+.gcr-screen-letter,.gcr-screen-alphabet{background:#51b6e8 url("assets/gcompris/click-letter/background.svg") center/cover no-repeat}
+.gcr-screen-addition,.gcr-screen-subtraction{background:#198348 url("assets/gcompris/math/background.svg") center/100% 100% no-repeat}
+.gcr-screen-word{background:#70b5ec url("assets/gcompris/word/background.svg") center/cover no-repeat}
+.gcr-screen-clock,.gcr-screen-colors{background:#71b8e7 url("assets/gcompris/menu-background.svg") center/cover no-repeat}
+.gcr-screen-water{background:#6c3916 url("assets/gcompris/chess/resource/background-wood.svg") center/100% 100% no-repeat}
+.gcr-screen-erase{background:#d8e9d0 url("assets/gcompris/erase/kitten.webp") center/cover no-repeat}
+
+.gcr-letter-prompt,.gcr-color-prompt,.gcr-clock-prompt{position:absolute;z-index:2;left:14%;top:7%;right:14%;padding:8px 14px;border-radius:8px;background:#fff3c8;color:#45321c;text-align:center;font:600 clamp(12px,2.1vw,22px)/1.2 system-ui,sans-serif;box-shadow:0 2px 6px #0003}
+.gcr-letter-prompt{display:flex;justify-content:center;align-items:center;gap:12px;left:16%;right:16%;top:9%;font-size:clamp(12px,1.8vw,20px)}
+.gcr-letter-prompt strong,.gcr-color-prompt strong,.gcr-clock-prompt strong{font-size:1.16em;color:#b64b13}
+.gcr-letter-prompt button{border:0;border-radius:50%;width:2em;height:2em;background:#ef9a24;color:white;cursor:pointer;line-height:1}
+.gcr-train-rail{position:absolute;left:0;bottom:24%;width:100%;height:12%;object-fit:fill}
+.gcr-train{position:absolute;z-index:2;left:2%;bottom:25%;width:67%;height:22%;display:flex;align-items:flex-end}
+.gcr-train-engine{width:12%;height:100%;object-fit:contain;object-position:bottom}
+.gcr-train-smoke{position:absolute;left:0;bottom:78%;width:12%;height:28%;object-fit:contain;pointer-events:none;animation:gcr-smoke 2.5s ease-in-out infinite}
+@keyframes gcr-smoke{50%{opacity:.55;transform:translate(-5px,-5px)}}
+.gcr-train button{position:relative;width:12.4%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.gcr-train button>img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.gcr-train button>span{position:absolute;left:4%;right:17%;top:5%;height:54%;display:grid;place-items:center;color:#fff;font:bold clamp(18px,3.4vw,42px)/1 system-ui,sans-serif;text-shadow:1px 2px 2px #60451f}
+.gcr-train button:hover{filter:brightness(1.08);transform:translateY(-3px)}
+.gcr-letter-message{position:absolute;z-index:2;left:25%;right:25%;top:78%;text-align:center}
+
+.gcr-math{position:absolute;z-index:2;inset:0;color:#fff;font:600 clamp(14px,2.5vw,25px)/1.2 system-ui,sans-serif}
+.gcr-math-equation{position:absolute;top:14%;left:24%;right:24%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.gcr-math-stars{display:flex;justify-content:center;gap:5px;min-height:32px}
+.gcr-math-stars img{width:clamp(22px,4vw,40px);height:clamp(22px,4vw,40px);object-fit:contain}
+.gcr-math-second{display:flex;align-items:center;justify-content:center;gap:10px}
+.gcr-math-sign{width:clamp(26px,4vw,40px);height:clamp(26px,4vw,40px);object-fit:contain}
+.gcr-math-rule{width:min(100%,410px);height:4px;background:#fff;margin:2px 0}
+.gcr-math-answers{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.gcr-math-answers button{width:clamp(40px,7vw,56px);height:clamp(36px,6vw,46px);padding:2px;border:1px solid #2675ad;background:#178bbd;color:#b8f3fb;font:700 1em system-ui,sans-serif;cursor:pointer}
+.gcr-math-answers button img{width:16px;height:16px;vertical-align:middle}
+.gcr-math-answers button:hover{background:#36afd4}
+.gcr-math-hat{position:absolute;left:11%;top:60%;width:9%;height:17%;object-fit:contain}
+.gcr-math .gcr-game-message{color:#ffdf76;text-align:center;text-shadow:0 1px 2px #000}
+.gcr-game-message{min-height:1.25em;color:#fff2a7;font:600 clamp(12px,1.6vw,18px)/1.2 system-ui,sans-serif;text-shadow:0 1px 2px #000a}
+
+.gcr-word-game{position:absolute;z-index:2;inset:0;color:#20164f;font:600 clamp(15px,2.4vw,25px) system-ui,sans-serif}
+.gcr-word-counter{position:absolute;right:2%;bottom:17%;padding:8px 14px;border-radius:6px;background:#fff9;color:#382c20}
+.gcr-word-fallers{position:absolute;inset:6% 5% 27%;overflow:hidden}
+.gcr-word-fallers span{position:absolute;left:var(--word-x);top:-15%;color:#18106b;font:bold clamp(22px,4vw,46px)/1.15 "Noto Sans",system-ui,sans-serif;text-shadow:0 2px 1px #b9d3ff;animation:gcr-word-fall 9s linear infinite;animation-delay:var(--fall-delay)}
+@keyframes gcr-word-fall{from{transform:translateY(0)}to{transform:translateY(340px)}}
+.gcr-word-form{position:absolute;left:29%;right:29%;bottom:16%;display:flex;justify-content:center;gap:8px}
+.gcr-word-form input{min-width:0;flex:1;max-width:280px;padding:8px 12px;border:2px solid #715a8f;border-radius:7px;background:#fff;color:#221a3b;font:600 18px system-ui,sans-serif}
+.gcr-word-form button{padding:8px 14px;border:2px solid #604918;border-radius:7px;background:#ffdc74;color:#362a17;font-weight:700;cursor:pointer}
+.gcr-word-game .gcr-game-message{position:absolute;left:25%;right:25%;bottom:8%;text-align:center;color:#fff9b2}
+
+.gcr-clock-prompt{top:2%;left:13%;right:13%;padding:7px 12px;background:#a3b95f;color:#fff;font-weight:500}
+.gcr-clock-prompt strong{color:#fff}
+.gcr-clock-face{position:absolute;z-index:2;left:26%;top:15%;width:48%;aspect-ratio:1;container-type:inline-size;cursor:crosshair;touch-action:manipulation}
+.gcr-clock-art,.gcr-clock-zones{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.gcr-clock-zones{opacity:.22}
+.gcr-clock-setter{position:absolute;left:88%;top:44%;width:20%;height:15%;object-fit:contain;pointer-events:none}
+.gcr-clock-number,.gcr-clock-minute-number{position:absolute;left:calc(50% - .55em);top:calc(50% - .55em);width:1.1em;height:1.1em;text-align:center;transform:rotate(calc(var(--n)*30deg)) translateY(-27cqw) rotate(calc(var(--n)*-30deg));pointer-events:none}
+.gcr-clock-number{color:#3479bd;font:bold clamp(12px,2.2vw,24px) system-ui,sans-serif}
+.gcr-clock-minute-number{color:#d46a3c;font:500 clamp(6px,.95vw,10px) system-ui,sans-serif;transform:rotate(calc(var(--m)*6deg)) translateY(-34cqw) rotate(calc(var(--m)*-6deg))}
+.gcr-clock-hour-hand,.gcr-clock-minute-hand{position:absolute;left:calc(50% - 3px);bottom:50%;display:block;width:6px;border-radius:8px;background:#337dca;transform-origin:50% 100%;pointer-events:none}
+.gcr-clock-hour-hand{height:28%;background:#337dca}
+.gcr-clock-minute-hand{height:40%;width:5px;background:#d66935}
+.gcr-clock-face b{position:absolute;left:calc(50% - 7px);top:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:#292929;pointer-events:none}
+.gcr-clock-controls{position:absolute;z-index:2;left:38%;right:15%;top:77%;display:flex;align-items:center;gap:9px}
+.gcr-clock-controls button{border-radius:50%;min-width:0;width:48px;height:48px;padding:0;background:#55a95e;color:white;border-color:#fff;font-size:15px}
+.gcr-clock-controls button img{display:block;width:100%;height:100%;object-fit:contain}
+.gcr-clock-controls .gcr-game-message{color:#fff;text-align:left}
+
+.gcr-water-map{position:absolute;left:0;top:0;width:54%;height:82%;overflow:hidden}
+.gcr-water-map img{position:absolute;display:block;object-fit:fill;pointer-events:none}
+.gcr-water-sky{left:0;top:0;width:100%;height:31%;z-index:1}
+.gcr-water-sea{left:0;bottom:0;width:100%;height:70%;z-index:2}
+.gcr-water-land{inset:0;width:100%;height:100%;z-index:3}
+.gcr-water-sun{left:5%;top:5%;width:12%;height:12%;z-index:4}
+.gcr-water-cloud{left:30%;top:4%;width:22%;height:12%;z-index:5}
+.gcr-water-river{left:0;top:20%;width:100%;height:80%;z-index:7}
+.gcr-water-city{left:53%;top:48%;width:30%;height:28%;z-index:8}
+.gcr-water-house{left:34%;top:46%;width:18%;height:21%;z-index:9}
+.gcr-water-tower{left:68%;top:18%;width:14%;height:28%;z-index:9}
+.gcr-water-boat{left:5%;bottom:2%;width:22%;height:15%;z-index:10}
+.gcr-water-hint{position:absolute;z-index:2;left:55%;right:2%;top:3%;min-height:15%;padding:10px 12px;border:3px solid #593513;border-radius:6px;background:#e5d3b7;color:#372515;text-align:center;font:600 clamp(11px,1.7vw,18px)/1.3 system-ui,sans-serif}
+.gcr-water-stop{position:absolute;z-index:2;width:8%;height:9%;border:3px solid transparent;border-radius:50%;background:transparent;cursor:pointer}
+.gcr-water-stop:hover,.gcr-water-stop.active{border-color:#ffdb42;background:#fff4}
+.gcr-water-stop.done{border-color:#77dc70;background:#4bba4540}
+
+.gcr-color-prompt{left:29%;right:29%;top:5%;background:#fff6d9e8}
+.gcr-color-zone{position:absolute;z-index:2;width:17%;height:20%;padding:0;border:3px solid transparent;border-radius:48%;background:transparent;cursor:pointer}
+.gcr-color-zone img{width:100%;height:100%;object-fit:contain}
+.gcr-color-zone:hover,.gcr-color-zone:focus-visible{border-color:#fff;background:#ffffff22;outline:0}
+.gcr-color-message{position:absolute;z-index:2;left:32%;right:32%;top:78%;padding:4px;border-radius:6px;background:#315d20b8;text-align:center}
+
+.gcr-erase-counter{position:absolute;z-index:4;right:3%;top:4%;padding:8px 12px;border-radius:6px;background:#fff9;color:#4a3927;font:bold 18px system-ui,sans-serif}
+.gcr-erase-grid{position:absolute;z-index:2;left:.6%;top:16%;width:98.8%;height:68%;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr);gap:2px}
+.gcr-erase-grid button{border:0;border-radius:9px;background:url("assets/gcompris/erase/transparent_square_green.svg") center/100% 100% no-repeat;box-shadow:none;cursor:pointer;transition:opacity .2s,transform .2s}
+.gcr-erase-grid button:hover{transform:scale(.96);filter:brightness(1.08)}
+.gcr-erase-grid button.cleared{opacity:0;pointer-events:none}
+.gcr-erase-message{position:absolute;z-index:3;left:24%;right:24%;top:84%;text-align:center}
+
+.gcr-screen-logic{background:#72b9e5 url("assets/gcompris/memory/background.svg") center/cover no-repeat}
+.gcr-memory{position:absolute;z-index:2;inset:7% 5% 9%}
+.gcr-memory-grid{position:absolute;left:21%;right:21%;top:5%;bottom:3%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:10px}
+.gcr-memory-grid button{min-width:0;min-height:0;padding:5px;border:0;border-radius:10px;background:#bce7e7;box-shadow:0 3px 5px #1b485155;cursor:pointer}
+.gcr-memory-grid button img{display:block;width:100%;height:100%;object-fit:contain}
+.gcr-memory-grid button.selected{outline:4px solid #f4d04e}
+.gcr-memory-grid button.matched{opacity:.55;cursor:default}
+.gcr-memory-message{position:absolute;left:22%;right:22%;bottom:-2%;color:#fff;text-align:center;font:600 clamp(12px,1.6vw,18px) system-ui,sans-serif;text-shadow:0 1px 2px #000}
+.gcr-screen-editor{background:#fff}
+.gcr-editor-layout{position:absolute;z-index:2;inset:3% 3% 10%;display:flex;gap:14px;color:#263238}
+.gcr-editor-paper{flex:1;min-width:0;overflow:auto;padding:12px 18px;border:1px solid #d0d0d0;background:#fff;color:#222;outline:none;text-align:left;font:18px/1.5 "Noto Sans",system-ui,sans-serif}
+.gcr-editor-paper:empty:before{content:"";display:block}
+.gcr-editor-paper h2{font-size:2em;line-height:1.2}
+.gcr-editor-paper h3{font-size:1.4em;line-height:1.3}
+.gcr-editor-tools{width:120px;display:flex;flex-direction:column;gap:8px}
+.gcr-editor-tools button{min-height:40px;padding:6px 10px;border:1px solid #b6b6b6;border-radius:5px;background:#f2f2f2;color:#333;font:600 14px system-ui,sans-serif;cursor:pointer}
+.gcr-editor-tools button:hover{background:#e4eef8}
+
+.gcr-screen-chess{background:#6c3916 url("assets/gcompris/chess/resource/background-wood.svg") center/100% 100% no-repeat}
+.gcr-chess{position:absolute;z-index:2;inset:0;color:#cbae7b}
+.gcr-chess-status{position:absolute;top:2%;left:0;width:100%;color:#fff2cf;text-align:center;font:600 clamp(13px,2.3vw,22px)/1.2 system-ui,sans-serif;text-shadow:0 1px 2px #000}
+.gcr-chess-frame{position:absolute;left:21.4%;top:5.6%;width:57.2%;height:88%;background:#452501}
+.gcr-chess-board{position:absolute;left:10%;top:10%;width:80%;height:80%;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:0}
+.gcr-chess-square{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:0;cursor:pointer}
+.gcr-chess-square.light{background:#efd5ab url("assets/gcompris/chess/resource/chess-white.svg") center/100% 100%}
+.gcr-chess-square.dark{background:#6e3d18 url("assets/gcompris/chess/resource/chess-black.svg") center/100% 100%}
+.gcr-chess-square.selected{box-shadow:inset 0 0 0 4px #f2d441}
+.gcr-chess-square.legal:after{position:absolute;content:"";width:27%;height:27%;border-radius:50%;background:#388a39a8}
+.gcr-chess-square.legal:has(.gcr-chess-piece):after{width:100%;height:100%;border:4px solid #c83f29;background:#d3503038}
+.gcr-chess-piece{z-index:1;display:block;width:84%;height:84%;object-fit:contain;pointer-events:none}
+.gcr-chess-files,.gcr-chess-ranks{position:absolute;display:grid;color:#cbae7b;font:600 clamp(11px,1.8vw,18px) system-ui,sans-serif}
+.gcr-chess-files{left:10%;top:90.8%;width:80%;grid-template-columns:repeat(8,1fr);text-align:center}
+.gcr-chess-ranks{left:91.5%;top:10%;height:80%;grid-template-rows:repeat(8,1fr);align-items:center}
+.gcr-chess-captured,.gcr-chess-flip{position:absolute;left:11.5%;width:6%;padding:0;border:0;background:transparent;cursor:pointer}
+.gcr-chess-captured{top:54%;height:9%}
+.gcr-chess-flip{top:77%;height:9%}
+.gcr-chess-captured img,.gcr-chess-flip img{display:block;width:100%;height:100%;object-fit:contain}
+.gcr-chess-capture-tray{position:absolute;left:19%;top:54%;max-width:58%;min-height:8%;padding:6px 10px;border:2px solid #e1c392;border-radius:8px;background:#4a2a12;display:flex;align-items:center;gap:3px;color:#fff2cf;font:14px system-ui,sans-serif}
+.gcr-chess-capture-tray img{width:28px;height:28px}
+.gcr-screen-clock .gcr-progress-counter{top:72%;left:1.5%}
+
+@media(max-width:520px){
+  .gcr-clock-controls{left:31%;right:6%;top:80%}
+  .gcr-water-hint{left:55%;right:1%;top:2%;padding:5px;font-size:10px}
+  .gcr-train{left:0;width:78%}
+  .gcr-train button>span{font-size:clamp(14px,4vw,25px)}
+  .gcr-water-map{width:55%;height:82%}
+  .gcr-color-prompt{left:20%;right:20%}
+  .gcr-word-form{left:18%;right:18%}
+}

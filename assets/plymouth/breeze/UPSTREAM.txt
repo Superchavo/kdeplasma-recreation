@@ -1,0 +1,4 @@
+KDE Breeze Plymouth artwork and source files
+Upstream: https://github.com/KDE/breeze-plymouth/tree/master/breeze
+Assets used by the desktop startup splash: images/plasma.logo.png and images/spinner/spinner*.png
+The upstream Breeze Plymouth project identifies its script sources as GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL.

@@ -1,0 +1,4 @@
+/* Use Plasma menus, not the browser's image/link callout, on touch holds. */
+.desktop { -webkit-touch-callout: none; }
+.desktop input, .desktop textarea, .desktop select,
+.desktop [contenteditable]:not([contenteditable="false"]) { -webkit-touch-callout: default; }

@@ -1,0 +1,99 @@
+/*
+ * SPDX-License-Identifier: BSD-2-Clause
+ * SPDX-FileCopyrightText: 2025 Arjen Hiemstra <ahiemstra@heimr.nl>
+ * SPDX-FileCopyrightText: 2025 Niccolò Venerandi <niccolo@venerandi.com>
+ * SPDX-FileCopyrightText: 2025 Akseli Lahtinen <akselmo@akselmo.dev>
+ */
+
+/*
+ * All forms of popups that are not menus: Dialogs, plain Popup, Tooltips
+ */
+
+:root
+{
+    --tooltip-text-color: custom-color("kcolorscheme", "active", "tooltip", "foreground", "text");
+    --tooltip-background-color: custom-color("kcolorscheme", "active", "tooltip", "background", "normal");
+    --tooltip-border-color: custom-color("kcolorscheme", "active", "tooltip", "decoration", "frame");
+
+    --popup-shadow-size: 20px;
+}
+
+popup
+{
+    border-radius: var(--corner-radius);
+
+    background-color: var(--window-background-color);
+    border: 1px solid var(--window-border-color);
+    color: var(--window-text-color);
+    box-shadow: 0px 2px var(--popup-shadow-size) 0px rgba(0, 0, 0, 0.2);
+
+    &:disabled {
+        color: var(--window-disabled-text-color);
+        background-color: var(--window-disabled-background-color);
+        border: 1px solid var(--window-disabled-border-color);
+    }
+}
+
+overlay.modal
+{
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+overlay {
+    background-color: rgba(0.0, 0.0, 0.0, 0.2);
+}
+
+dialog
+{
+    spacing: var(--small-spacing);
+    padding: var(--large-spacing);
+    border-radius: var(--corner-radius);
+
+
+    color: var(--view-text-color);
+    border: 1px solid var(--view-border-color);
+    background-color: var(--view-background-color);
+    box-shadow: var(--dialog-shadow);
+
+    &::part(header) {
+        font-size: 20px;
+        padding: var(--large-spacing);
+    }
+
+    listview {
+        /* Declared by widgets property "_kde_side_panel_view" */
+
+        &.panel-left,
+        &.panel-right {
+            border: none;
+            border-radius: 0px;
+            background-color: var(--view-background-color);
+        }
+
+        &.panel-left {
+            border-right: 1px solid var(--window-border-color);
+        }
+
+        &.panel-right {
+            border-left: 1px solid var(--window-border-color);
+        }
+    }
+}
+
+dialogbuttonbox
+{
+    spacing: var(--medium-spacing);
+    padding: var(--large-spacing);
+}
+
+tooltip
+{
+    width: var(--medium-element-size);
+    height: var(--medium-element-size);
+    padding: var(--large-spacing);
+    color: var(--tooltip-text-color);
+    background-color: var(--tooltip-background-color);
+    border-radius: var(--corner-radius);
+    border: 1px solid var(--tooltip-border-color);
+    box-shadow: 0px 2px 20px 0px rgba(0, 0, 0, 0.2);
+}

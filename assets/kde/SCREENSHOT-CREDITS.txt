@@ -1,0 +1,89 @@
+Application screenshots retrieved from their Flathub AppStream listings. Artwork and trademarks remain the property of the respective projects and creators. See original application websites for upstream licenses. Original PNG files are unchanged. GIMP screenshot artwork is licensed CC BY-SA 4.0 International where stated below: https://creativecommons.org/licenses/by-sa/4.0/ .
+
+assets/kde/screenshots/gimp/image-1_1248x702@1.png
+Scene 4 cut 15 of "ZeMarmot" being edited in GIMP. Illustration by Aryeom (CC by-sa 4.0 International)
+Source: https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-1_1248x702@1.png
+
+assets/kde/screenshots/chromium/image-1_1248x702@1.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org/chromium/Chromium/589940edca0b6e2e62877e13faf3e775/screenshots/image-1_1248x702@1.png
+
+assets/kde/screenshots/vlc/image-1_orig.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org/videolan/VLC/c1c97dde88a22efc4a61b9737d318570/screenshots/image-1_orig.png
+
+assets/kde/screenshots/firefox/org.mozilla.firefox-af5d1ae7c121ea4864b3c5a1098f8f9c.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org.mozilla.firefox-stable/1248x702/org.mozilla.firefox-af5d1ae7c121ea4864b3c5a1098f8f9c.png
+
+assets/kde/screenshots/thunderbird/org.mozilla.Thunderbird-6d680df8fa5a1a0c374882c019e09714.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org.mozilla.Thunderbird-stable/1248x702/org.mozilla.Thunderbird-6d680df8fa5a1a0c374882c019e09714.png
+
+assets/kde/screenshots/minetest/image-1_1248x659@1.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/screenshots/image-1_1248x659@1.png
+
+assets/kde/screenshots/inkscape/image-1_1248x767@1.png
+Editing a Flatpak Logo
+Source: https://dl.flathub.org/media/org/inkscape/Inkscape/d06b79da7ad6df73032683fbcf8c4d56/screenshots/image-1_1248x767@1.png
+
+assets/kde/screenshots/libreoffice/image-1_1248x873@1.png
+Sample Writer document
+Source: https://dl.flathub.org/media/org/libreoffice/LibreOffice/3769c6be26c9f9197365491234c3694d/screenshots/image-1_1248x873@1.png
+
+assets/kde/screenshots/audacity/image-1_orig.png
+Main Window
+Source: https://dl.flathub.org/media/org/audacityteam/Audacity/4f611ff783630fd884cc53fd9d962407/screenshots/image-1_orig.png
+
+assets/kde/screenshots/minetest/image-2_orig.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/screenshots/image-2_orig.png
+
+assets/kde/screenshots/vlc/image-2_orig.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org/videolan/VLC/c1c97dde88a22efc4a61b9737d318570/screenshots/image-2_orig.png
+
+assets/kde/screenshots/libreoffice/image-2_orig.png
+Sample Calc document
+Source: https://dl.flathub.org/media/org/libreoffice/LibreOffice/3769c6be26c9f9197365491234c3694d/screenshots/image-2_orig.png
+
+assets/kde/screenshots/inkscape/image-2_1248x765@1.png
+Multipage editing
+Source: https://dl.flathub.org/media/org/inkscape/Inkscape/d06b79da7ad6df73032683fbcf8c4d56/screenshots/image-2_1248x765@1.png
+
+assets/kde/screenshots/firefox/org.mozilla.firefox-c6f98b38b8b28b113a75a6b34037b759.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org.mozilla.firefox-stable/1248x702/org.mozilla.firefox-c6f98b38b8b28b113a75a6b34037b759.png
+
+assets/kde/screenshots/gimp/image-2_1248x681@1.png
+Gull on beach photograph being edited in GIMP. Photo by Iana (CC by-sa 4.0 International)
+Source: https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-2_1248x681@1.png
+
+assets/kde/screenshots/thunderbird/org.mozilla.Thunderbird-70c1d7576c238e58e02e7ae0fcb7906b.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org.mozilla.Thunderbird-stable/1248x702/org.mozilla.Thunderbird-70c1d7576c238e58e02e7ae0fcb7906b.png
+
+assets/kde/screenshots/inkscape/image-3_1248x764@1.png
+Editing with Inkscape
+Source: https://dl.flathub.org/media/org/inkscape/Inkscape/d06b79da7ad6df73032683fbcf8c4d56/screenshots/image-3_1248x764@1.png
+
+assets/kde/screenshots/vlc/image-3_orig.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org/videolan/VLC/c1c97dde88a22efc4a61b9737d318570/screenshots/image-3_orig.png
+
+assets/kde/screenshots/minetest/image-3_orig.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org/luanti/luanti/8f1bccd1f9458ad6cf82531e417a3ede/screenshots/image-3_orig.png
+
+assets/kde/screenshots/libreoffice/image-3_orig.png
+Sample Impress document
+Source: https://dl.flathub.org/media/org/libreoffice/LibreOffice/3769c6be26c9f9197365491234c3694d/screenshots/image-3_orig.png
+
+assets/kde/screenshots/firefox/org.mozilla.firefox-60e855c1f4180607e40c9762a0fb9fa6.png
+Screenshot supplied in the application’s Flathub metadata.
+Source: https://dl.flathub.org/media/org.mozilla.firefox-stable/1248x702/org.mozilla.firefox-60e855c1f4180607e40c9762a0fb9fa6.png
+
+assets/kde/screenshots/gimp/image-3_1248x681@1.png
+Portrait of Sofiia being edited in GIMP. Photo by Sofia (CC by-sa 4.0 International)
+Source: https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-3_1248x681@1.png

@@ -1,0 +1,2 @@
+KDE Plasma Breeze splash (plasma-workspace, lookandfeel/org.kde.breeze/contents/splash), GPL-2.0-or-later / LGPL artwork.
+https://invent.kde.org/plasma/plasma-workspace/-/tree/master/lookandfeel/org.kde.breeze/contents/splash

@@ -1,0 +1,17 @@
+GCompris 26.2 artwork used by this project
+
+Source archive:
+https://download.kde.org/stable/gcompris/qt/src/gcompris-qt-26.2.tar.xz
+Project website:
+https://gcompris.net/index-en.html
+
+The artwork under this directory is copied from the GCompris 26.2 source
+tree, principally src/activities/{chess,click_on_letter,clockgame,watercycle,
+magic-hat-minus,wordsgame,advanced_colors,erase,memory,categorization} and
+src/activities/menu/resource. Copyright and license
+metadata are retained in the original SVG files. GCompris artwork has multiple
+authors and licenses; see each file's metadata and the source archive's
+REUSE.toml and LICENSES directory for exact attribution and terms.
+
+The browser implementation in gcompris.js is a separate JavaScript port of
+the activity interactions; it is not the upstream Qt/QML application.

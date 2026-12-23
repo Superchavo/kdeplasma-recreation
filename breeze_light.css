@@ -1,0 +1,114 @@
+/* Breeze Light palette and surfaces, matched to the supplied Plasma reference. */
+:root {
+  color-scheme: light;
+  --breeze-window: #eff0f1;
+  --breeze-view: #fcfcfc;
+  --breeze-text: #232629;
+  --breeze-muted: #6e7680;
+  --breeze-line: #c9ccd0;
+  --breeze-highlight: #3daee9;
+  --breeze-highlight-text: #fff;
+  --breeze-hover: #e5f4fb;
+  --breeze-shadow: 0 2px 8px rgb(35 38 41 / 18%);
+}
+html, body { color: #232629; color-scheme: light; }
+body { background: #eff0f1; }
+.desktop { color: #232629; }
+.desktop :is(.panel,.launcher,.launcher-header,.launcher-footer,.launcher-categories,.launcher-content,.launcher-power-menu,.app-window,.about-window,.window-titlebar,.window-content,.about-titlebar,.about-tabs,.about-footer,.file-toolbar,.file-sidebar,.file-grid,.app-menu-bar,.file-location,.help-dropdown,.settings-nav,.settings-page,.settings-card) {
+  color: #232629;
+  background-color: #eff0f1;
+  border-color: #c7cbd0;
+}
+.desktop .panel {
+  background: rgb(239 240 241 / 94%);
+  border-top: 1px solid rgb(143 150 157 / 48%);
+  box-shadow: 0 -2px 12px rgb(35 38 41 / 12%);
+  color: #232629;
+}
+.desktop :is(.launcher,.app-window,.about-window) {
+  background-color: #eff0f1;
+  border: 1px solid #b7bdc3;
+  box-shadow: 0 12px 36px rgb(35 38 41 / 24%);
+}
+.desktop :is(.launcher-header,.launcher-footer,.window-titlebar,.about-titlebar,.about-footer,.file-toolbar,.app-menu-bar) {
+  background-color: #eff0f1;
+  border-color: #c7cbd0;
+  color: #232629;
+}
+.desktop :is(.launcher-content,.window-content,.file-grid,.settings-page) { background-color: #fcfcfc; color: #232629; }
+.desktop :is(.launcher-categories,.file-sidebar,.settings-nav) { background-color: #f5f6f7; color: #232629; }
+.desktop :is(.launcher-user,.launcher-caption,.launcher-footer,.category-entry,.app-entry,.file-place,.file-item,.window-control,.app-menu-item,.about-copy,.about-tabs button,.help-dropdown button,.launcher-power-menu button,.settings-nav button,.settings-card) { color: #232629; }
+.desktop .launcher-search { border-color: #b7bdc3; background: #fff; color: #232629; }
+.desktop .launcher-search input { color: #232629; }
+.desktop .launcher-search input::placeholder { color: #717980; }
+.desktop .launcher-search svg { color: #5f676e; }
+.desktop :is(.launcher-footer button,.category-entry,.app-entry,.file-place,.app-menu-item,.window-control,.help-dropdown button,.launcher-power-menu button,.settings-nav button) { background-color: transparent; }
+.desktop :is(.launcher-footer button:hover,.category-entry:hover,.app-entry:hover,.file-place:hover,.app-menu-item:hover,.app-menu-item[aria-expanded=true],.window-control:hover,.help-dropdown button:hover,.launcher-power-menu button:hover,.settings-nav button:hover) { background-color: #e2e5e8; }
+.desktop :is(.category-entry.active,.file-place.active) { color: #232629; background: #dceef7; border-color: #8bc8e4; }
+.desktop :is(.app-entry:hover,.app-entry:focus-visible,.launcher-power-menu button:hover,.help-dropdown button:hover) { color: #232629; background: #dceef7; }
+.desktop .panel-button.is-open { background: rgb(61 174 233 / 18%); box-shadow: inset 0 -2px #3daee9; }
+.desktop :is(.panel-button,.tray-button,.clock,.show-desktop) { color: #232629; }
+.desktop :is(.panel-button:hover,.tray-button:hover,.clock:hover,.show-desktop:hover) { background: rgb(35 38 41 / 9%); }
+.desktop .panel-divider { background: rgb(35 38 41 / 18%); }
+.desktop .show-desktop { border-left-color: rgb(35 38 41 / 20%); }
+.desktop .tray-button img { filter: brightness(.2); }
+.desktop .launcher-button img { filter: brightness(0) saturate(100%) invert(15%) sepia(8%) saturate(625%) hue-rotate(160deg) brightness(95%); }
+.desktop .clock { color: #232629; }
+.desktop .clock span:last-child { color: #626a71; }
+.desktop :is(.window-titlebar,.about-titlebar) { border-bottom: 1px solid #c7cbd0; }
+.desktop .window-control { color: #43494e; }
+.desktop .window-control.close-control:hover { color: white; background: #da4453; }
+.desktop .about-tabs { background: #eff0f1; border-color: #c7cbd0; }
+.desktop .about-tabs button { color: #41474d; }
+.desktop .about-tabs button.selected { color: #232629; background: #fcfcfc; border-color: #c7cbd0; }
+.desktop .about-body { background: #fcfcfc; }
+.desktop .about-copy { color: #3f454b; }
+.desktop .about-brand h2 { color: #232629; }
+.desktop .about-brand img,.desktop .about-titlebar > img { filter: none; }
+.desktop .about-link { color: #1679a8; }
+.desktop .about-footer button { color: #232629; border: 1px solid #b7bdc3; background: linear-gradient(#fff,#e9eaec); }
+.desktop .about-footer button:hover { border-color: #3daee9; background: #e5f4fb; }
+.desktop .file-location { color: #232629; background: #fff; }
+.desktop .file-sidebar { border-color: #c7cbd0; }
+.desktop .file-place.active,.desktop .file-place:hover { color: #232629; background: #dceef7; }
+.desktop .file-item { color: #232629; }
+.desktop .file-item:hover { color: #232629; border-color: #9bcfe6; background: #eaf6fb; }
+.desktop .app-menu-item:hover,.desktop .app-menu-item[aria-expanded=true] { background: #e2e5e8; }
+.desktop .help-dropdown,.desktop .launcher-power-menu { border-color: #c3c8cd; background: #fcfcfc; box-shadow: 0 5px 15px rgb(35 38 41 / 22%); }
+.desktop .help-dropdown button,.desktop .launcher-power-menu button { color: #232629; }
+.desktop .settings-nav button:first-child { color: #232629; background: #dceef7; }
+.desktop .settings-card { border-color: #c7cbd0; background: #fcfcfc; }
+.desktop .settings-card span { color: #626a71; }
+.desktop :is(input,select,textarea) { color-scheme: light; }
+.desktop :is(button:focus-visible,input:focus-visible,select:focus-visible) { outline-color: #3daee9; }
+.desktop .desktop-icon { color: white; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; } }
+
+/* Light appearance must win over the finishing layer's dark !important surfaces. */
+:root[data-plasma-theme=light] {
+  --taskbandInactiveNormal: rgb(35 38 41 / 5%);
+  --taskbandPointerOver: rgb(61 174 233 / 17%);
+  --taskbandActive: rgb(61 174 233 / 22%);
+  --indicatorInactive: rgb(35 38 41 / 25%);
+  --indicatorActive: #3daee9;
+  --indicatorPointerOver: #3daee9;
+}
+[data-plasma-theme=light] .desktop .panel { background: rgb(239 240 241 / 96%) !important; border: 1px solid #c7cbd0 !important; box-shadow: 0 3px 12px rgb(35 38 41 / 18%) !important; color: #232629 !important; }
+[data-plasma-theme=light] .desktop :is(.panel-button,.tray-button,.clock,.task-entry) { color: #232629 !important; }
+[data-plasma-theme=light] .desktop :is(.panel-button:hover,.tray-button:hover,.clock:hover,.task-entry:hover,.task-entry:focus-visible) { background: rgb(35 38 41 / 8%) !important; }
+[data-plasma-theme=light] .desktop .task-entry.task-active { background: rgb(61 174 233 / 17%) !important; }
+[data-plasma-theme=light] .desktop .clock span:first-child { color: #232629 !important; }
+[data-plasma-theme=light] .desktop .clock span:last-child { color: #626a71 !important; }
+[data-plasma-theme=light] .desktop .system-tray .tray-button img { filter: brightness(.2) !important; }
+[data-plasma-theme=light] .desktop .launcher-button img { filter: brightness(0) saturate(100%) invert(15%) sepia(8%) saturate(625%) hue-rotate(160deg) brightness(95%) !important; }
+[data-plasma-theme=light] .desktop .show-desktop { border-left-color: rgb(35 38 41 / 24%) !important; }
+[data-plasma-theme=light] .desktop .show-desktop img { filter: brightness(.2) !important; }
+[data-plasma-theme=light] .desktop :is(.launcher,.shell-popover:not([hidden]),.desktop-context:not([hidden]),.plasma-extra-menu:not([hidden])) { background: rgb(250 251 252 / 97%) !important; border-color: #c7cbd0 !important; color: #232629 !important; box-shadow: 0 8px 24px rgb(35 38 41 / 20%) !important; }
+[data-plasma-theme=light] .desktop :is(.shell-popover>header,.desktop-context,.plasma-extra-menu) { background: #eff0f1 !important; color: #232629 !important; }
+[data-plasma-theme=light] .desktop .app-window { border-color: #aeb5bb !important; }
+[data-plasma-theme=light] .desktop .app-window.active-window { border-color: #9ba4ab !important; box-shadow: 0 14px 36px rgb(35 38 41 / 24%) !important; }
+[data-plasma-theme=light] .desktop .app-window:not(.active-window) { box-shadow: 0 8px 24px rgb(35 38 41 / 18%) !important; }
+[data-plasma-theme=light] .desktop .window-control { color: #41474d !important; background: rgb(35 38 41 / 5%) !important; }
+[data-plasma-theme=light] .desktop .window-control:hover { background: rgb(35 38 41 / 12%) !important; }
+[data-plasma-theme=light] .desktop .window-control.close-control:hover { color: #fff !important; background: #da4453 !important; }
+[data-plasma-theme=light] .desktop .desktop-icon { color: #fff !important; }

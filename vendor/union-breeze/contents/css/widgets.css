@@ -1,0 +1,59 @@
+/*
+ * SPDX-License-Identifier: BSD-2-Clause
+ * SPDX-FileCopyrightText: 2026 Akseli Lahtinen <akselmo@akselmo.dev>
+ */
+
+/* Holds data for basic primitives such as arrow indicators. These are only the names for them,
+and they're mapped to PE_IndicatorArrowLeft etc. */
+
+/* Plain widget element */
+widget {
+    background-color: var(--window-background-color);
+}
+
+statusbar {
+    background-color: var(--window-background-color);
+    border-top: 1px solid var(--window-active-border-color);
+}
+
+toolbox {
+    tabbutton {
+        border-radius: var(--corner-radius);
+    }
+}
+
+toolbar {
+    &::part(handle) {
+        border: 1px solid var(--window-border-color);
+    }
+    &.header,
+    &.footer {
+        &::part(handle) {
+            border-top: none;
+            border-bottom: none;
+            height: var(--medium-element-size);
+            width: 4px;
+        }
+        &::part(separator) {
+            width: 1px;
+            height: var(--medium-element-size);
+            inset-top: 4px;
+            inset-bottom: 4px;
+        }
+    }
+    &.left,
+    &.right {
+        &::part(handle) {
+            border-left: none;
+            border-right: none;
+            height: var(--small-element-size);
+            width: 4px;
+        }
+        &::part(separator) {
+            height: 1px;
+            width: var(--medium-element-size);
+            inset-left: 4px;
+            inset-right: 4px;
+        }
+    }
+}

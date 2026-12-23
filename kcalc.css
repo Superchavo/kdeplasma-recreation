@@ -1,0 +1,33 @@
+/* KCalc — Breeze Dark by default, Breeze Light when selected. */
+.kcalc {
+  --kc-window: #202326; --kc-view: #141618; --kc-button: #292c30; --kc-button-border: #4d5257;
+  --kc-text: #fcfcfc; --kc-line: #3e4347; --kc-hover: #3daee9;
+  height: 100%; min-height: 0; display: flex; flex-direction: column; outline: 0;
+  color: var(--kc-text); background: var(--kc-window); font: 13.33px "Noto Sans", sans-serif;
+}
+[data-plasma-theme=light] .kcalc {
+  --kc-window: #eff0f1; --kc-view: #fcfcfc; --kc-button: #fcfcfc; --kc-button-border: #b7babd;
+  --kc-text: #232629; --kc-line: #c9ccd0; color-scheme: light;
+}
+.app-window[data-application=kcalc] .window-content { display: flex; flex-direction: column; overflow: hidden; }
+.app-window[data-application=kcalc] .kcalc { flex: 1; }
+.kcalc-display { flex: 0 0 108px; display: grid; grid-template-rows: 1fr 1fr; padding: 0 10px; border-bottom: 1px solid var(--kc-line); background: var(--kc-view); }
+.kcalc-input, .kcalc-result { min-width: 0; display: flex; align-items: center; justify-content: flex-end; overflow: hidden; white-space: nowrap; }
+.kcalc-input { border-bottom: 1px solid var(--kc-line); font-size: 20px; }
+.kcalc-result { font-size: 26px; }
+.kcalc-keys { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr) 1fr 1fr; grid-template-rows: repeat(5, 1fr); gap: 6px; padding: 9px 10px; }
+.kcalc-key { min-width: 0; min-height: 0; padding: 0; border: 1px solid var(--kc-button-border); border-radius: 3px; color: var(--kc-text); background: var(--kc-button); font: inherit; font-size: 17px; box-shadow: 0 1px 1px rgb(0 0 0 / 10%); }
+.kcalc-key:hover { border-color: var(--kc-hover); }
+.kcalc-key:active, .kcalc-key.is-pressed { border-color: var(--kc-hover); background: color-mix(in srgb, var(--kc-hover) 30%, var(--kc-button)); }
+.kcalc-key:focus-visible { outline: 1px solid var(--kc-hover); outline-offset: 0; }
+.kcalc-key.is-tall { grid-row: span 2; }
+.kcalc-key.is-wide { grid-column: span 2; }
+/* Rows follow the screenshot: the tall + and = keys sit in column 4. */
+.kcalc-key[data-key="+"] { grid-column: 4; grid-row: 2 / span 2; }
+.kcalc-key[data-key="="] { grid-column: 4; grid-row: 4 / span 2; }
+.kcalc-key[data-key="allclear"] { grid-column: 5; grid-row: 2; }
+.kcalc-key[data-key="("] { grid-column: 5; grid-row: 3; }
+.kcalc-key[data-key=")"] { grid-column: 5; grid-row: 4; }
+.kcalc-key[data-key="negate"] { grid-column: 5; grid-row: 5; }
+.kcalc-status { flex: 0 0 24px; display: flex; align-items: center; padding: 0 12px; border-top: 1px solid var(--kc-line); font-size: 12px; }
+.kcalc-status span { margin-left: auto; margin-right: 30px; }

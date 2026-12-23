@@ -1,0 +1,150 @@
+/* Mozilla Firefox Project Nova, embedded in the Plasma window manager. */
+.firefox-window {
+  --ff-text: #f4f0fa; --ff-muted: #aaa2b8; --ff-chrome: #211b2b; --ff-surface: #2b2436; --ff-address: #30293b; --ff-accent: #b49afa;
+  border-radius: 10px; border-color: #665579; background: #17131f;
+  container-type: inline-size; color-scheme: dark;
+}
+.firefox-window[data-firefox-theme="dusk"] { --ff-chrome: #271b3d; --ff-surface: #35244f; --ff-address: #3b2c50; --ff-accent: #c2a0ff; }
+.firefox-window[data-firefox-theme="smoke"] { --ff-chrome: #242326; --ff-surface: #323035; --ff-address: #353238; --ff-accent: #d4c4f0; }
+.firefox-window .window-titlebar { display: flex; align-items: center; height: 43px; padding: 0 6px 0 7px; gap: 2px; border: 0; border-radius: 9px 9px 0 0; background: linear-gradient(105deg, #252036 0%, #2a2132 68%, #3d252c 100%); color: var(--ff-text); }
+.firefox-window .window-titlebar > img, .firefox-window .window-caption, .firefox-window .window-titlebar > .window-spacer { display: none; }
+.firefox-window .window-control { flex: 0 0 36px; width: 36px; height: 31px; display: grid; place-items: center; border-radius: 5px; }
+.firefox-window .window-control .ff-icon { width: 13px; height: 13px; }
+.firefox-window .window-control:hover { background: #ffffff18; }
+.firefox-window .close-control:hover { background: #b43749; }
+.firefox-window .window-content { height: calc(100% - 43px); overflow: hidden; border-radius: 0 0 9px 9px; background: #17131f; }
+.firefox-window .resize-grip { z-index: 7; }
+.firefox-window button, .firefox-window input, .firefox-window select { font-family: "Noto Sans", sans-serif; }
+.firefox-window button { cursor: default; }
+.firefox-window button:focus-visible, .firefox-window a:focus-visible, .firefox-window select:focus-visible { outline: 2px solid var(--ff-accent); outline-offset: -2px; }
+.firefox-window button:disabled { opacity: .32; pointer-events: none; }
+.firefox-window [hidden] { display: none !important; }
+.firefox-window .ff-icon { width: 17px; height: 17px; flex: 0 0 auto; display: inline-block; background: currentColor; -webkit-mask: var(--ff-icon) center / contain no-repeat; mask: var(--ff-icon) center / contain no-repeat; vertical-align: middle; pointer-events: none; }
+.firefox-window .ff-tool { flex: 0 0 30px; width: 30px; height: 30px; padding: 6px; border: 0; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; color: #ded8e9; background: transparent; }
+.firefox-window .ff-tool:hover { background: #e2d6ff16; }
+.firefox-window .ff-tool:active { background: #e2d6ff27; }
+.ff-tabstrip { flex: 1; min-width: 0; display: flex; align-items: center; height: 100%; gap: 3px; }
+.ff-tabs { display: flex; flex: 0 1 auto; align-items: center; gap: 5px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 3px 1px; }
+.ff-tabs::-webkit-scrollbar { display: none; }
+.ff-tab { position: relative; display: flex; flex: 0 1 245px; min-width: 110px; height: 32px; border: 1px solid transparent; border-radius: 18px; color: #c9c1d5; background: #27213266; }
+.ff-tab:hover { background: #ffffff0b; }
+.ff-tab.is-active { color: #fff7ff; border: 1px solid transparent; background: linear-gradient(115deg,#32283e,#292333) padding-box, linear-gradient(100deg,#c4a4ff,#9472d8 55%,#c08163) border-box; box-shadow: 0 0 6px #ad82fa26, inset 0 1px 3px #eee4ff09; }
+.ff-tab > button[role="tab"] { display: flex; align-items: center; gap: 8px; min-width: 0; width: 205px; flex: 1; padding: 0 7px 0 10px; border: 0; border-radius: 17px 0 0 17px; background: transparent; color: inherit; font-size: 11px; text-align: left; }
+.ff-tab > button[role="tab"] > span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ff-tab img { flex: 0 0 auto; width: 16px; height: 16px; object-fit: contain; }
+.firefox-window .ff-tab-close { display: grid; place-items: center; align-self: center; flex: 0 0 24px; width: 24px; height: 24px; margin-right: 3px; border: 0; border-radius: 50%; background: transparent; color: inherit; }
+.ff-tab-close .ff-icon { width: 12px; height: 12px; }
+.ff-tab-close:hover { background: #e4d9ff22; }
+.ff-tab-drag-space { flex: 1; min-width: 5px; height: 100%; }
+.firefox-root { height: 100%; width: 100%; position: relative; display: flex; flex-direction: column; color: var(--ff-text); background: #17131f; font-size: 12px; }
+.ff-toolbar { display: flex; align-items: center; flex: 0 0 43px; gap: 3px; padding: 4px 7px; background: var(--ff-chrome); border-bottom: 1px solid #8b62b825; box-shadow: 0 2px 4px #140c2122; z-index: 3; }
+.ff-url-form { display: flex; align-items: center; flex: 1; min-width: 60px; height: 33px; margin: 0 4px; padding: 0 3px; border: 1px solid #6c5c771f; border-radius: 20px; background: var(--ff-address); }
+.ff-url-form:focus-within { border-color: var(--ff-accent); box-shadow: 0 0 0 1px #b29ae94d; }
+.ff-provider-button { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 0 0 47px; height: 26px; padding: 3px 5px; border: 0; border-radius: 16px; color: #dbd1e6; background: #bca3da12; }
+.ff-provider-button:hover { background: #c2ace629; }
+.ff-provider-button .ff-icon:last-child { width: 10px; height: 10px; }
+.ff-provider-logo { width: 19px; height: 19px; object-fit: contain; flex: 0 0 auto; }
+.ff-address { width: 100%; min-width: 0; flex: 1; height: 29px; padding: 0 8px; border: 0; outline: 0; border-radius: 0; color: #f0e8f8; background: transparent; font-size: 12px; box-shadow: none; }
+.ff-address::placeholder { color: #b5acbf; opacity: 1; }
+.firefox-window .ff-bookmark { width: 27px; height: 27px; flex-basis: 27px; border-radius: 50%; }
+.ff-bookmark .ff-icon { width: 15px; height: 15px; }
+.ff-bookmark.is-bookmarked { color: #c0a0ff; background: #a77aef24; }
+.firefox-window .ff-vpn { width: auto; flex-basis: auto; gap: 4px; color: #c4b5de; font-size: 12px; font-weight: 600; padding-inline: 5px; }
+.ff-vpn .ff-icon { width: 14px; height: 14px; }
+.ff-profile { position: relative; }
+.ff-profile::after { content: ""; position: absolute; width: 5px; height: 5px; right: 4px; top: 4px; border-radius: 50%; background: #c4a2ff; box-shadow: 0 0 0 2px var(--ff-chrome); }
+.ff-workspace { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+.ff-pages { position: relative; flex: 1; min-width: 0; height: 100%; }
+.ff-page { position: absolute; inset: 0; overflow: hidden; }
+.ff-newtab { position: relative; height: 100%; width: 100%; min-height: 0; overflow: hidden; background: #210a40 url("assets/firefox/firefox-desert-dark.svg") left center / cover no-repeat; }
+.firefox-root[data-wallpaper="hills"] .ff-newtab { background-image: url("assets/firefox/firefox-hills-dark.svg"); }
+.firefox-root[data-wallpaper="plain"] .ff-newtab { background: #20172d; }
+.ff-newtab-center { position: absolute; top: 42%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: clamp(30px, 7vh, 76px); width: min(640px, 74%); }
+.ff-hero-logo { width: clamp(65px, 7.5vw, 100px); height: clamp(65px, 7.5vw, 100px); object-fit: contain; }
+.ff-home-search { display: flex; align-items: center; gap: 14px; width: 100%; height: 58px; flex: 0 0 58px; padding: 0 21px; border: 1px solid #d1b7ed25; border-radius: 36px; background: #2b203de8; box-shadow: 0 4px 22px #13052333; }
+.ff-home-search:focus-within { border-color: #cab3ff; box-shadow: 0 0 0 2px #b19af747; }
+.ff-home-search .ff-provider-logo { width: 23px; height: 23px; }
+.ff-home-search input { min-width: 0; flex: 1; width: 100%; height: 100%; padding: 0; border: 0; outline: none; box-shadow: none; background: transparent; color: #f5f1fa; font-size: 16px; }
+.ff-home-search input::placeholder { color: #c5b9d5; opacity: 1; }
+.firefox-window .ff-customize { position: absolute; right: 20px; bottom: 19px; width: 38px; height: 38px; border-radius: 50%; color: #261243; background: #c1a1f5; transition: background .12s ease, transform .12s ease; }
+.firefox-window .ff-customize:hover { background: #d3b7ff; transform: scale(1.04); }
+.ff-shortcuts { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: -30px; }
+.ff-shortcuts button { min-height: 42px; padding: 8px 14px; border: 1px solid #d9b4ff33; border-radius: 10px; color: #eee4fc; background: #281339b3; }
+.ff-shortcuts button:hover { background: #56347d; }
+.ff-webview { height: 100%; display: flex; flex-direction: column; background: #201a28; }
+.ff-embed-notice { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 12px; color: #b7aec5; background: #292331; font-size: 10px; }
+.ff-embed-notice a { white-space: nowrap; color: #cfb6ff; text-decoration: none; }
+.ff-embed-notice a:hover { text-decoration: underline; }
+.ff-webview iframe { width: 100%; flex: 1; min-height: 0; border: 0; background: white; }
+.ff-sidebar { flex: 0 0 215px; width: 215px; overflow: auto; color: #e3d9ee; background: #241d2e; border-right: 1px solid #74618033; }
+.ff-sidebar > header { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 5px 10px; }
+.ff-side-modes { display: flex; gap: 2px; padding: 0 7px 9px; border-bottom: 1px solid #ffffff10; }
+.ff-side-modes button { flex: 1; padding: 7px 3px; border: 0; border-radius: 6px; color: #d2c6df; background: #ffffff08; font-size: 10px; }
+.ff-side-modes button:hover { background: #b69ae02b; }
+.ff-side-items { padding: 8px; }
+.ff-side-items > button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 10px 7px; border: 0; border-radius: 7px; color: inherit; background: transparent; text-align: left; }
+.ff-side-items > button:hover { background: #ffffff0d; }
+.ff-side-items > button span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.ff-side-items p { font-size: 11px; line-height: 1.7; color: var(--ff-muted); }
+.ff-popup { position: absolute; z-index: 15; width: min(310px, calc(100% - 16px)); max-height: calc(100% - 58px); padding: 8px; overflow-y: auto; border: 1px solid #8c729348; border-radius: 13px; color: #f2eafa; background: #2b2335; box-shadow: 0 8px 28px #09031077; }
+.ff-popup h3 { margin: 4px 8px 10px; font-size: 13px; font-weight: 600; }
+.ff-popup > button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 35px; padding: 7px 9px; border: 0; border-radius: 7px; color: inherit; background: transparent; text-align: left; font-size: 12px; }
+.ff-popup > button:hover { background: #d2b9ff16; }
+.ff-popup > button > img { width: 18px; height: 18px; object-fit: contain; }
+.ff-popup > button > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ff-popup kbd { margin-left: auto; color: #b7a9c9; font-family: inherit; font-size: 10px; }
+.ff-popup hr { height: 1px; border: 0; background: #bba4d225; margin: 6px 5px; }
+.ff-popup-copy { display: flex; flex-direction: column; align-items: start; gap: 10px; padding: 8px; font-size: 12px; }
+.ff-popup-copy p { margin: 0 0 5px; font-size: 11px; line-height: 1.7; color: #c1b3cf; }
+.ff-large-icon { width: 35px !important; height: 35px !important; color: #be9eed; align-self: center; margin: 4px 0 10px; }
+.ff-primary-link { padding: 9px 12px; border-radius: 18px; color: #1d1030; background: #bf9af6; font-size: 11px; font-weight: 600; text-decoration: none; }
+.ff-primary-link:hover { background: #d3b5ff; }
+.ff-custom-panel { width: min(320px, calc(100% - 24px)); padding: 14px; }
+.ff-custom-panel header { display: flex; align-items: center; justify-content: space-between; }
+.ff-custom-panel header h3 { margin: 0; font-size: 17px; }
+.ff-custom-panel h4 { font-size: 12px; font-weight: 500; margin: 18px 0 12px; }
+.ff-wallpaper-choices { display: flex; gap: 8px; }
+.ff-wallpaper-choice { position: relative; display: block; height: 68px; width: 31%; border: 2px solid transparent; border-radius: 9px; background-color: #20172d; background-size: cover; }
+.ff-wallpaper-desert { background-image: url("assets/firefox/firefox-desert-dark.svg"); }
+.ff-wallpaper-hills { background-image: url("assets/firefox/firefox-hills-dark.svg"); }
+.ff-wallpaper-choice span { position: absolute; inset: auto 0 0; padding: 2px; border-radius: 0 0 6px 6px; color: #eadefa; background: #13071db3; font-size: 10px; }
+.ff-wallpaper-choice:hover, .ff-wallpaper-choice.selected { border-color: #bb97ff; }
+.ff-check-row { display: flex; justify-content: space-between; align-items: center; padding-block: 18px 2px; font-size: 12px; }
+.ff-check-row input { accent-color: #b592f3; }
+.ff-popup select, .ff-settings select { padding: 8px 10px; border: 1px solid #8c75a259; border-radius: 7px; color: #f0e4ff; background: #3a2d48; font-size: 12px; }
+.ff-popup select { width: 100%; }
+.ff-settings { height: 100%; overflow: auto; padding: 28px max(20px, 8%); color: #ede5f6; background: #201a29; }
+.ff-settings-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+.ff-settings-heading img { width: 38px; height: 38px; }
+.ff-settings h1 { font-size: 25px; margin: 0; font-weight: 600; }
+.ff-settings h2 { font-size: 17px; margin: 28px 0 12px; font-weight: 500; }
+.ff-settings label { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 14px 0; }
+.ff-settings p { color: #b9acc9; font-size: 12px; line-height: 1.8; }
+.ff-setting-card { padding: 16px; border: 1px solid #73608333; border-radius: 10px; background: #2b2335; }
+.ff-setting-card strong { font-size: 13px; font-weight: 500; }
+.ff-text-button { padding: 7px 12px; border: 1px solid #ba95fb55; border-radius: 7px; color: #dabfff; background: #3c2c50; }
+.ff-toast { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30; width: max-content; max-width: 85%; padding: 10px 17px; border: 1px solid #9c7db455; border-radius: 9px; background: #30253d; color: #f0e3ff; box-shadow: 0 4px 18px #0006; font-size: 12px; }
+@container (max-width: 760px) {
+  .ff-toolbar { gap: 0; padding-inline: 4px; }
+  .firefox-window .ff-vpn > span:last-child { display: none; }
+  .ff-url-form { margin-inline: 2px; }
+  .ff-tab { min-width: 100px; }
+  .ff-newtab-center { width: min(640px, 77%); gap: 38px; }
+  .ff-home-search { height: 48px; flex-basis: 48px; padding-inline: 16px; gap: 10px; }
+  .ff-home-search input { font-size: 13px; }
+}
+@container (max-width: 500px) {
+  .firefox-window .ff-tool { width: 27px; flex-basis: 27px; padding: 5px; }
+  .ff-profile, .firefox-window .ff-vpn { display: none; }
+  .ff-provider-button { flex-basis: 30px; gap: 0; padding-inline: 4px; }
+  .ff-provider-button .ff-icon:last-child { display: none; }
+  .ff-address { padding-inline: 5px; font-size: 11px; }
+  .firefox-window .window-control { width: 28px; flex-basis: 28px; }
+  .ff-tab > button[role="tab"] { font-size: 10px; gap: 4px; padding-left: 6px; }
+  .ff-tabs { max-width: calc(100cqw - 160px); }
+  .ff-tab { min-width: 100px; }
+  .ff-newtab-center { width: 86%; top: 35%; gap: 34px; }
+  .ff-sidebar { flex-basis: 150px; width: 150px; }
+  .ff-embed-notice span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ff-settings label { align-items: start; flex-direction: column; gap: 8px; }
+}

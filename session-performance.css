@@ -1,0 +1,15 @@
+/* Keep preference animation speed independent of the simulated session timing. */
+.desktop .app-window { animation-duration: calc(180ms * var(--plasma-speed, 1) * var(--plasma-session-speed, 1)); }
+.desktop .launcher { animation-duration: calc(130ms * var(--plasma-speed, 1) * var(--plasma-session-speed, 1)); }
+.desktop .shell-popover:not([hidden]),
+.desktop .desktop-context:not([hidden]),
+.desktop .plasma-extra-menu:not([hidden]) { animation-duration: calc(160ms * var(--plasma-speed, 1) * var(--plasma-session-speed, 1)); }
+.desktop .panel.boot-panel-ready { transition-duration: calc(560ms * var(--plasma-speed, 1) * var(--plasma-session-speed, 1)); }
+@media (prefers-reduced-motion: reduce) {
+  .desktop .app-window,
+  .desktop .launcher,
+  .desktop .shell-popover:not([hidden]),
+  .desktop .desktop-context:not([hidden]),
+  .desktop .plasma-extra-menu:not([hidden]),
+  .desktop .panel.boot-panel-ready { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
