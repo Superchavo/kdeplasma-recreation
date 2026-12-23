@@ -4,6 +4,7 @@ import { renderPage } from './discover-pages.js';
 import { esc, img, symbol, button, progress, appActions, stars } from './discover-ui.js';
 import { discoverIcon } from './discover-assets.js';
 import { downloadKritaScreenshots } from './discover-screenshot-download.js';
+import { currentUser } from './auth-client.js';
 // Categories that open a submenu in Discover's sidebar (the others have no subcategories there).
 const withChildren=new Set(['Developer Tools','Games','Graphics','Internet','Multimedia','Science and Engineering','Application Addons','Plasma Addons']);
 const markup=()=>'<div class="dc-app"><aside class="dc-sidebar"><div class="dc-searchbar"><label><input type="search" placeholder="Search…" aria-label="Search" autocomplete="off"><button data-dc="clear-search" aria-label="Clear search">'+symbol('edit-clear')+'</button></label></div><nav class="dc-categories" aria-label="Categories"></nav><button class="dc-activity" data-dc="transactions" hidden><span data-task-label>Tasks</span><progress max="100" value="0"></progress></button><nav class="dc-destinations" aria-label="Discover"></nav></aside><section class="dc-main"><header class="dc-header">'+button('browse','','open-menu-symbolic','aria-label="Show navigation"')+button('back','','go-previous','aria-label="Back"')+'<strong></strong><span class="dc-spacer"></span><span class="dc-header-status" role="status"></span><span class="dc-header-actions"></span></header><div class="dc-scroll" tabindex="-1"><div class="dc-content"></div></div></section><dialog class="dc-dialog"></dialog></div>';
@@ -11,14 +12,15 @@ function mount(element,shell){
  const root=element.querySelector('.dc-app'), content=root.querySelector('.dc-content'), search=root.querySelector('.dc-searchbar input'), scroll=root.querySelector('.dc-scroll'), dialog=root.querySelector('dialog');
  const startApp=findApp(shell.location);
  let view=startApp?{page:'details',id:startApp.id}:{page:state.settings.startup||'home'}, history=[], menu=null, searchTimer=0,refreshTimer=0,disposed=false;
- const screenshotUsers=new Set(['simulation','windowsthing88','scratchcat','basically_games','windows_7_','windows93_hyperv_cube']);
  let screenshotAccessChecked=false,screenshotAccess=false,screenshotAccessPending=false;
  function syncScreenshotAccess(){
   const button=content.querySelector('[data-dc=download-screenshots]');if(!button)return;
   button.hidden=!(screenshotAccessChecked&&screenshotAccess&&view.page==='details'&&view.id==='krita');
   if(screenshotAccessChecked||screenshotAccessPending)return;screenshotAccessPending=true;
-  Promise.resolve(window.websim?.getUser?.()).then(user=>{const username=String(user?.username||'').replace(/^@/,'').toLowerCase();screenshotAccess=screenshotUsers.has(username);}).catch(()=>{screenshotAccess=false;}).finally(()=>{screenshotAccessChecked=true;screenshotAccessPending=false;if(!disposed)syncScreenshotAccess();});
+  currentUser().then(user=>{screenshotAccess=!!user?.isAdmin;}).catch(()=>{screenshotAccess=false;}).finally(()=>{screenshotAccessChecked=true;screenshotAccessPending=false;if(!disposed)syncScreenshotAccess();});
  }
+ const refreshScreenshotAccess=()=>{screenshotAccessChecked=false;screenshotAccessPending=false;syncScreenshotAccess();};
+ window.addEventListener('plasma:auth-changed',refreshScreenshotAccess);
  view.deselected=new Set();
  const nav=root.querySelector('.dc-categories'), destinations=root.querySelector('.dc-destinations');
  const cloneView=v=>({...v,deselected:new Set(v.deselected||[])});
@@ -177,7 +179,7 @@ function mount(element,shell){
  const observer=new ResizeObserver(saveLater);observer.observe(element);window.addEventListener('pointerup',saveLater);
  if(state.settings.checkUpdates==='startup'){state.lastRefresh=new Date().toISOString();publish();}
  render();
- return ()=>{saveGeometry();disposed=true;unsubscribe();observer.disconnect();window.removeEventListener('pointerup',saveLater);clearTimeout(geometryTimer);clearTimeout(searchTimer);clearTimeout(refreshTimer);element.removeEventListener('discover:navigate',onNavigate);if(dialog.open)dialog.close();};
+ return ()=>{saveGeometry();disposed=true;unsubscribe();observer.disconnect();window.removeEventListener('pointerup',saveLater);window.removeEventListener('plasma:auth-changed',refreshScreenshotAccess);clearTimeout(geometryTimer);clearTimeout(searchTimer);clearTimeout(refreshTimer);element.removeEventListener('discover:navigate',onNavigate);if(dialog.open)dialog.close();};
 }
 export const discoverApp={title:'Discover',icon:discoverIcon,render:markup,mount};
 

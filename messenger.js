@@ -1,8 +1,9 @@
-import { subscribeRoom } from './room-client.js';
+import { closeRoom, subscribeRoom } from './room-client.js';
+import { currentUser, register, signIn, signOut } from './auth-client.js';
 
 const ICON = 'assets/apps/neochat-logo.png';
 const ROOM_NAME = 'Plasma Room';
-const ROOM_ALIAS = '#plasma:websim.com';
+const ROOM_ALIAS = '#plasma:local';
 const ROOM_TOPIC = 'Everyone using this Plasma desktop right now.';
 const EMOJI = ['😀', '😂', '😍', '👍', '🎉', '❤️', '🤔', '😢', '🔥', '👋', '🙏', '😎'];
 
@@ -25,36 +26,20 @@ function avatar(username, size = '') {
   holder.className = 'nc-avatar ' + size;
   holder.textContent = initials(username);
   holder.style.setProperty('--nc-avatar-color', nameColor(username));
-  if (username) {
-    const img = document.createElement('img');
-    img.src = 'https://images.websim.com/avatar/' + encodeURIComponent(username);
-    img.alt = '';
-    img.loading = 'lazy';
-    img.onerror = () => img.remove();
-    holder.append(img);
-  }
   return holder;
 }
 
 function profileLink(username, child) {
-  const link = document.createElement('a');
-  link.className = 'nc-profile-link';
-  if (username) {
-    link.href = 'https://websim.com/@' + encodeURIComponent(username);
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.title = '@' + username;
-  } else {
-    link.href = '#';
-    link.addEventListener('click', event => event.preventDefault());
-  }
-  link.append(child);
-  return link;
+  const profile = document.createElement('span');
+  profile.className = 'nc-profile-link';
+  if (username) profile.title = '@' + username;
+  profile.append(child);
+  return profile;
 }
 
 const markup = () => '<section class="messenger-app nc" aria-label="NeoChat">'
   + '<header class="nc-head-left"><h1 data-rooms-title>Rooms</h1><input class="nc-room-search" data-room-search type="search" placeholder="Filter rooms…" aria-label="Filter rooms" hidden><button class="nc-tool" type="button" data-search-toggle title="Search" aria-label="Search">' + icon('search') + '</button></header>'
-  + '<header class="nc-head-right"><h2>' + ROOM_NAME + '</h2><button class="nc-tool is-checked" type="button" data-drawer-toggle title="Room information" aria-label="Room information" aria-pressed="true">' + icon('drawer') + '</button></header>'
+  + '<header class="nc-head-right"><h2>' + ROOM_NAME + '</h2><button class="nc-account-toggle" type="button" data-account-toggle data-account-action>Sign in</button><button class="nc-tool is-checked" type="button" data-drawer-toggle title="Room information" aria-label="Room information" aria-pressed="true">' + icon('drawer') + '</button></header>'
   + '<nav class="nc-spaces" aria-label="Spaces"><button class="nc-space is-current" type="button" title="Home" aria-current="true">' + icon('home') + '</button><span class="nc-space-sep"></span></nav>'
   + '<aside class="nc-roomlist" aria-label="Rooms"><div class="nc-section"><span>Normal</span><hr><button type="button" class="nc-section-toggle" data-section-toggle aria-expanded="true" title="Collapse section">' + icon('up') + '</button></div>'
   + '<div class="nc-rooms" data-rooms><button class="nc-room is-current" type="button" data-room-entry><span class="nc-avatar nc-room-avatar" aria-hidden="true">P</span><span class="nc-room-text"><strong>' + ROOM_NAME + '</strong><small data-room-preview>No messages yet</small></span><span class="nc-unread" data-unread hidden></span></button></div>'
@@ -63,6 +48,7 @@ const markup = () => '<section class="messenger-app nc" aria-label="NeoChat">'
   + '<aside class="nc-drawer" data-drawer aria-label="Room information"><div class="nc-drawer-head"><span class="nc-avatar nc-room-avatar nc-avatar-lg" aria-hidden="true">P</span><div><strong>' + ROOM_NAME + '</strong><small>' + ROOM_ALIAS + '</small></div></div><p class="nc-topic">' + ROOM_TOPIC + '</p><div class="nc-drawer-label">Members <span data-count>0</span></div><div class="nc-members" data-people></div></aside>'
   + '<footer class="nc-account" data-account></footer>'
   + '<form class="nc-compose" data-compose><div class="nc-emoji-popup" data-emoji-popup hidden>' + EMOJI.map(e => '<button type="button" data-emoji>' + e + '</button>').join('') + '</div><input data-message-input type="text" maxlength="500" placeholder="Send a message…" aria-label="Send a message" autocomplete="off"><button class="nc-tool" type="button" data-emoji-toggle title="Add an emoji" aria-label="Add an emoji">' + icon('smiley') + '</button><button class="nc-tool" type="submit" data-send title="Send message" aria-label="Send message">' + icon('send') + '</button></form>'
+  + '<dialog class="nc-auth-dialog" data-auth-dialog><form data-auth-form><h2 data-auth-title>Sign in</h2><p class="nc-auth-hint">Create an account to chat and share this desktop.</p><label>Username<input name="username" minlength="3" maxlength="32" autocomplete="username" required></label><label>Password<input name="password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required></label><p class="nc-auth-error" data-auth-error role="alert"></p><div class="nc-auth-actions"><button type="button" data-auth-mode="login" aria-pressed="true">Sign in</button><button type="button" data-auth-mode="register" aria-pressed="false">Create account</button></div><div class="nc-auth-footer"><button type="button" data-auth-close>Cancel</button><button class="nc-primary" type="submit" data-auth-submit>Sign in</button></div></form></dialog>'
   + '</section>';
 
 export const messengerApp = {
@@ -85,8 +71,16 @@ export const messengerApp = {
     const jump = $('[data-jump]');
     const drawerToggle = $('[data-drawer-toggle]');
     const emojiPopup = $('[data-emoji-popup]');
+    const authDialog = $('[data-auth-dialog]');
+    const authForm = $('[data-auth-form]');
+    const authError = $('[data-auth-error]');
     const users = new Map();
+    const renderedMessageIds = new Set();
     let connection = null;
+    let openingConnection = null;
+    let currentAccount = null;
+    let authGeneration = 0;
+    let authMode = 'login';
     let socket = { id: null };
     let connected = false;
     let disposed = false;
@@ -141,12 +135,80 @@ export const messengerApp = {
       const strong = document.createElement('strong');
       strong.textContent = name || 'Guest';
       const small = document.createElement('small');
-      small.textContent = name ? '@' + name + ':websim.com' : 'Not signed in';
+      small.textContent = name ? 'Signed in' : 'Sign in to chat';
       text.append(strong, small);
       account.append(text);
+      const action = document.createElement('button');
+      action.className = 'nc-account-action';
+      action.type = 'button';
+      action.dataset.accountAction = '';
+      action.textContent = name ? 'Sign out' : 'Sign in';
+      account.append(action);
+      $('[data-account-toggle]').textContent = name ? 'Sign out' : 'Sign in';
     };
     renderAccount(null);
-    Promise.resolve(window.websim?.getUser?.()).then(user => { if (!disposed && user) renderAccount(user); }).catch(() => {});
+    root.addEventListener('click', async event => {
+      if (!event.target.closest('[data-account-action]')) return;
+      if (!currentAccount) {
+        authError.textContent = '';
+        authDialog.showModal();
+        return;
+      }
+      const generation = ++authGeneration;
+      try {
+        await signOut();
+        if (generation !== authGeneration) return;
+        connection?.leave();
+        connection = null;
+        closeRoom();
+        currentAccount = null;
+        users.clear();
+        renderPeople();
+        renderAccount(null);
+        window.dispatchEvent(new Event('plasma:auth-changed'));
+        setStatus('Sign in to join the room.', false);
+      } catch (error) {
+        if (generation === authGeneration) setStatus(error.message || 'Could not sign out.', false);
+      }
+    });
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      $('[data-auth-title]').textContent = mode === 'register' ? 'Create account' : 'Sign in';
+      $('[data-auth-submit]').textContent = mode === 'register' ? 'Create account' : 'Sign in';
+      $('[data-auth-mode="login"]').setAttribute('aria-pressed', String(mode === 'login'));
+      $('[data-auth-mode="register"]').setAttribute('aria-pressed', String(mode === 'register'));
+      authForm.elements.password.autocomplete = mode === 'register' ? 'new-password' : 'current-password';
+      authError.textContent = '';
+    }
+    authDialog.addEventListener('click', event => {
+      const modeButton = event.target.closest('[data-auth-mode]');
+      if (modeButton) setAuthMode(modeButton.dataset.authMode);
+      if (event.target.closest('[data-auth-close]')) authDialog.close();
+    });
+    authForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const generation = ++authGeneration;
+      const submit = $('[data-auth-submit]');
+      submit.disabled = true;
+      authError.textContent = '';
+      const data = new FormData(authForm);
+      try {
+        currentAccount = authMode === 'register'
+          ? await register(data.get('username').trim(), data.get('password'))
+          : await signIn(data.get('username').trim(), data.get('password'));
+        if (generation !== authGeneration) return;
+        authForm.reset();
+        authDialog.close();
+        renderAccount(currentAccount);
+        window.dispatchEvent(new Event('plasma:auth-changed'));
+        await connectRoom();
+      } catch (error) {
+        if (generation === authGeneration) authError.textContent = error.message || 'Could not authenticate.';
+      } finally {
+        if (generation === authGeneration) submit.disabled = false;
+      }
+    });
 
     // Emoji picker
     $('[data-emoji-toggle]').addEventListener('click', () => { emojiPopup.hidden = !emojiPopup.hidden; });
@@ -207,6 +269,11 @@ export const messengerApp = {
     }
 
     function addMessage(message) {
+      if (message.messageId && renderedMessageIds.has(message.messageId)) return;
+      if (message.messageId) {
+        renderedMessageIds.add(message.messageId);
+        if (renderedMessageIds.size > 300) renderedMessageIds.delete(renderedMessageIds.values().next().value);
+      }
       empty?.remove();
       const stick = nearBottom();
       const date = new Date(message.time || Date.now());
@@ -268,6 +335,7 @@ export const messengerApp = {
         setStatus('Connected', true);
         if (empty) empty.textContent = 'No messages yet. Say hello!';
         renderPeople();
+        for (const previous of message.messages || []) addMessage(previous);
       } else if (message.type === 'join') {
         users.set(message.user.id, message.user);
         renderPeople();
@@ -289,22 +357,36 @@ export const messengerApp = {
       input.focus();
     });
 
-    setStatus('Connecting…', false);
-    subscribeRoom(event => {
-      if (event.type === 'message') onRoomMessage(event.message || {});
-      else if (event.type === 'reconnect') {
-        users.clear();
-        renderPeople();
-        setStatus('Reconnecting…', false);
-      } else if (event.type === 'close') {
-        setStatus(event.event?.reason || 'NeoChat is offline. Please check your network connection.', false);
-      }
-    }).then(channel => {
-      if (disposed) { channel.leave(); return; }
-      connection = channel;
+    async function connectRoom() {
+      if (!currentAccount || disposed || connection || openingConnection) return;
+      setStatus('Connecting…', false);
+      openingConnection = subscribeRoom(event => {
+        if (event.type === 'message') onRoomMessage(event.message || {});
+        else if (event.type === 'reconnect') {
+          setStatus('Connected', true);
+        } else if (event.type === 'close') {
+          setStatus('Disconnected. Reopen NeoChat to reconnect.', false);
+        }
+      }).then(channel => {
+        if (disposed) { channel.leave(); return; }
+        connection = channel;
+      }).catch(error => {
+        setStatus(error?.message || 'Could not connect', false);
+        if (empty) empty.textContent = 'Could not connect to the room. Try reopening NeoChat.';
+      }).finally(() => { openingConnection = null; });
+      await openingConnection;
+    }
+
+    setStatus('Checking account…', false);
+    const initialAuthGeneration = authGeneration;
+    currentUser().then(async user => {
+      if (disposed || initialAuthGeneration !== authGeneration) return;
+      currentAccount = user;
+      renderAccount(user);
+      if (user) await connectRoom();
+      else setStatus('Sign in to join the room.', false);
     }).catch(error => {
-      setStatus(error?.message || 'Could not connect', false);
-      if (empty) empty.textContent = 'Could not connect to the room. Try reopening NeoChat.';
+      setStatus(error.message || 'Could not check account status.', false);
     });
 
     return () => {

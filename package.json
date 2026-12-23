@@ -1,0 +1,16 @@
+{
+  "name": "kdeplasma-recreation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "mongodb": "^8.0.0",
+    "ws": "^8.23.4"
+  }
+}

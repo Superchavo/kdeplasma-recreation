@@ -393,9 +393,7 @@ function gameOverlay(game) {
 }
 
 function speak(text) {
-  if (window.websim?.textToSpeech) {
-    window.websim.textToSpeech({ text }).catch(() => {});
-  } else if ("speechSynthesis" in window) {
+  if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
   }

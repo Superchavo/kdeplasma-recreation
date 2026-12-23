@@ -12,8 +12,7 @@
 .konnect-participants { margin-top:20px; }
 .konnect-people-title { margin-bottom:9px; color:#aeb8c1; font-size:10px; letter-spacing:.09em; }
 .konnect-person { min-height:28px; display:flex; align-items:center; color:#eff0f1; font-size:12px; }
-.konnect-person a { display:inline-flex; align-items:center; gap:8px; color:inherit; text-decoration:none; }
-.konnect-person a:hover { color:#8bd4fa; }
-.konnect-person img { width:21px; height:21px; border-radius:50%; object-fit:cover; }
+.konnect-person { gap:8px; }
+.konnect-avatar { width:21px; height:21px; display:grid; place-items:center; border-radius:50%; color:#202327; background:#8bd4fa; font-size:11px; font-weight:600; }
 .konnect-note { margin:20px 0 0; color:#8e989f; font-size:11px; line-height:1.5; }
 @media(max-width:600px) { .konnect-app{padding:14px}.konnect-card{padding:20px} }
