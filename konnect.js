@@ -5,7 +5,7 @@ const ICON = 'assets/apps/konnect-logo.png';
 export const konnectApp = {
   title: 'Konnect',
   icon: ICON,
-  render: () => '<section class="konnect-app"><div class="konnect-card"><header><img src="' + ICON + '" alt=""><div><h2>Konnect</h2><span>Shared Plasma session</span></div></header><div class="konnect-state" data-konnect-status>Not connected</div><button class="konnect-connect" type="button" data-konnect-connect>Connect to shared PC</button><div class="konnect-participants" data-konnect-people></div><p class="konnect-note">Windows and desktop actions sync between connected visitors.</p></div></section>',
+  render: () => '<section class="konnect-app"><div class="konnect-card"><header><img src="' + ICON + '" alt=""><div><h2>Konnect</h2><span>Shared Plasma session</span></div></header><div class="konnect-state" data-konnect-status>Not connected</div><button class="konnect-connect" type="button" data-konnect-connect>Connect to shared PC</button><div class="konnect-participants" data-konnect-people></div><p class="konnect-note">Sign in through NeoChat first. Windows and desktop actions sync between signed-in users.</p></div></section>',
   mount(element, shell) {
     const root = element.querySelector('.konnect-app');
     const status = root.querySelector('[data-konnect-status]');
@@ -27,22 +27,12 @@ export const konnectApp = {
         const line = document.createElement('div');
         line.className = 'konnect-person';
         const label = user.username ? '@' + user.username : 'Guest';
-        if (user.username) {
-          const link = document.createElement('a');
-          link.href = 'https://websim.com/@' + encodeURIComponent(user.username);
-          link.target = '_blank';
-          link.rel = 'noopener';
-          const avatar = document.createElement('img');
-          avatar.src = 'https://images.websim.com/avatar/' + encodeURIComponent(user.username);
-          avatar.alt = '';
-          avatar.onerror = () => avatar.remove();
-          link.append(avatar, document.createTextNode(label));
-          line.append(link);
-        } else {
-          const guest = document.createElement('span');
-          guest.textContent = label;
-          line.append(guest);
-        }
+        const avatar = document.createElement('span');
+        avatar.className = 'konnect-avatar';
+        avatar.textContent = String(user.username || 'G').slice(0, 1).toUpperCase();
+        const name = document.createElement('span');
+        name.textContent = label;
+        line.append(avatar, name);
         people.append(line);
       });
     }
@@ -74,8 +64,6 @@ export const konnectApp = {
             return;
           }
           if (event.type === 'close') {
-            connection?.leave();
-            connection = null;
             setJoined(false, event.event?.reason || 'Disconnected');
             return;
           }

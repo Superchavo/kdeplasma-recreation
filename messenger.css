@@ -106,6 +106,23 @@
 
 /* Account + composer */
 .nc-account { grid-area: ac; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 14px; border-top: 1px solid var(--nc-line); border-right: 1px solid var(--nc-line); background: var(--nc-window); }
+.nc-account-toggle, .nc-account-action, .nc-auth-dialog button { min-height: 30px; padding: 4px 9px; border: 1px solid var(--nc-line); border-radius: 4px; background: var(--nc-card); cursor: pointer; }
+.nc-account-toggle { flex: 0 0 auto; margin-left: auto; }
+.nc-account-action { margin-left: auto; font-size: 11px !important; }
+.nc-account-toggle:hover, .nc-account-action:hover, .nc-auth-dialog button:hover { border-color: var(--nc-accent); }
+.nc-auth-dialog { width: min(390px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--nc-line); border-radius: 8px; color: var(--nc-text); background: var(--nc-window); box-shadow: 0 16px 48px #0008; }
+.nc-auth-dialog::backdrop { background: #0009; }
+.nc-auth-dialog form { display: grid; gap: 12px; padding: 22px; }
+.nc-auth-dialog h2, .nc-auth-hint, .nc-auth-error { margin: 0; }
+.nc-auth-dialog h2 { font-size: 20px; font-weight: 500; }
+.nc-auth-hint, .nc-auth-error { color: var(--nc-muted); font-size: 12px; }
+.nc-auth-error { color: #da4453; }
+.nc-auth-dialog label { display: grid; gap: 5px; font-size: 12px; }
+.nc-auth-dialog input { height: 36px; padding: 0 9px; border: 1px solid var(--nc-line); border-radius: 4px; color: var(--nc-text); background: var(--nc-view); font: inherit; }
+.nc-auth-dialog input:focus { border-color: var(--nc-accent); outline: 1px solid var(--nc-accent); }
+.nc-auth-actions, .nc-auth-footer { display: flex; gap: 8px; }
+.nc-auth-footer { justify-content: flex-end; padding-top: 6px; border-top: 1px solid var(--nc-line); }
+.nc-auth-dialog button[aria-pressed=true], .nc-auth-dialog .nc-primary { color: #fff; background: #1684bd; }
 .nc-account-text { min-width: 0; display: grid; }
 .nc-account-text strong, .nc-account-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nc-account-text strong { font-size: 14px; font-weight: 400; }

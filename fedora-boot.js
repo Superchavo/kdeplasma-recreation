@@ -72,6 +72,5 @@ export function startFedoraBoot() {
     screen.hidden = true;
     login.inert = false;
     document.querySelector('#login-password')?.focus({ preventScroll: true });
-    window.websim?.screenshotReady?.();
   }, 16800);
 }

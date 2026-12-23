@@ -1,4 +1,4 @@
-// Firefox-style in-app web view. Remote pages are fetched through the project's Websim-compatible proxy.
+// Firefox-style in-app web view. Remote pages are fetched through the project's server-side proxy.
 const FIREFOX_PROXY = 'https://kde-recreation-firefox-getit.superchavoofficialscratchyt.workers.dev/?url=';
 const proxyURL = target => FIREFOX_PROXY + encodeURIComponent(target);
 const isWebURL = value => { try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password; } catch { return false; } };
